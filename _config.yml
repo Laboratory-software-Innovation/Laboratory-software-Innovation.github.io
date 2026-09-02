@@ -1,0 +1,77 @@
+# # # # # # # #
+#   K i k o   #
+# # # # # # # #
+
+# Basic
+name:               "Laboratory for Software Innovation"
+title:              "Laboratory for Software Innovation at the Oakland University"
+description:        "The Laboratory for Software Innovation is a software research group at the Oakland University."
+
+
+# URL
+url:                https://Laboratory-Software-Innovation.github.io
+baseurl:            
+#baseurl:            "" #For Root Domain
+permalink:          /:year/:month/:day/:title.html
+
+# Markdown
+markdown:           kramdown
+
+# Highlighter
+highlighter:        rouge
+
+# Navigation
+nav:
+  - name:           "home"
+    href:           "/"
+  - name:           "about"
+    href:           "/about"
+  - name:           "publications"
+    href:           "/publication"
+  - name:           "people"
+    href:           "/people"
+  - name:           "join us"
+    href:           "/join"
+  # - name:           "resources"
+  #   href:           "/resources"
+  # - name:           "C4R"
+  #   href:           "/c4r"
+  # - name:           "internal"
+  #   href:           "/internal"
+  # - name:           "blog"
+    # href:           "/blog"
+#   - name:           "abstracts"
+#     href:           "/abstracts"
+  # - name:           "lab teachings"
+  #   href:           "/presentations"
+
+# Sass
+sass:
+  style:            :compressed
+
+# Scopes
+defaults:
+  -
+    scope:
+      path:         ""
+      type:         "pages"
+    values:
+      layout:       "page"
+  -
+    scope:
+      path:         ""
+      type:         "posts"
+    values:
+      layout:       "post"
+  -
+    scope:
+      path:         ""
+      type:         "people"
+    values:
+      layout:       "profile"
+
+
+collections:
+  people:
+    output: true
+    permalink: /people/:title/index.html

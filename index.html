@@ -1,0 +1,67 @@
+---
+
+## layout: default
+
+<div class='container'>
+    <header class="masthead text-center">
+
+```
+  <p style="text-align: justify; margin: 20px auto; max-width: 90%; line-height: 1.6;">
+  <strong>The Laboratory for Software Innovation (LSI) at Oakland University, led by Dr. Mohammad Wardat, advances research in software engineering, artificial intelligence, machine learning, cybersecurity, and intelligent computing systems. Our mission is to develop innovative technologies that address real-world challenges while fostering interdisciplinary collaboration and research excellence. Through cutting-edge research, industry partnerships, and student mentorship, we strive to create impactful software solutions and prepare the next generation of technology leaders.</strong>
+  </p>
+
+  <p style="text-align: justify; margin: 20px auto; max-width: 90%; line-height: 1.6;">
+  LSI serves as a collaborative research environment where faculty, graduate students, and undergraduate researchers work together on innovative projects in software systems and intelligent technologies. Our research focuses on designing reliable, secure, and scalable software solutions while exploring emerging areas such as artificial intelligence, cloud computing, data science, and cybersecurity. By combining theoretical foundations with practical applications, we aim to contribute meaningful advances to both academia and industry.
+  </p>
+
+  <img class='img-responsive center-block' src="/images/lab/lsi_group_photo.jpg" width="50%" height="50%" />
+
+  <p>
+  <i>Software Engineering and Software Quality.<br>
+  Artificial Intelligence and Machine Learning.<br>
+  Cybersecurity and Secure Software Systems.<br>
+  Data Science, Cloud Computing, and Intelligent Applications.</i>
+
+  <span style="display: block; margin-bottom: 3em"></span>
+
+  <a href="https://github.com/Laboratory-software-Innovation"><i class="fab fa-github"></i> GitHub</a>&nbsp;&nbsp;&nbsp;
+  <a href="mailto:wardat@oakland.edu"><i class="far fa-envelope"></i> Contact Us</a>
+  </p>
+
+  <div class="w3-container" style="background: #f0f8ff; padding: 25px; border-radius:10px; border: 1px solid #5d8aa8">
+    <div style="text-align:left">
+      <h3>Recent News</h3>
+      <u>Latest updates from the Laboratory for Software Innovation</u>
+      <span style="display: block; margin-bottom: 1em"></span>
+      <div class="news">
+          {% capture now %}{{'now' | date: '%s' | minus: 7776000 %}}{% endcapture %}
+          <ul style="list-style-position:outside;padding:20px">
+            {% for new in site.data.news %}
+              {% capture date %}{{new.date | date: '%s' | plus: 0 %}}{% endcapture %}
+              {% if date > now %}
+                <li>
+                  <span>
+                    {{ new.details }}
+                  </span>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+      </div>
+    </div>
+  </div>
+
+  <span style="display: block; margin-bottom: 3em"></span>
+
+  <span style="display: block; margin-bottom: 3em"></span>
+
+  Department of Computer Science and Engineering<br>
+  Oakland University<br>
+  Rochester Hills, Michigan, USA
+
+  <span style="display: block; margin-bottom: 3em"></span>
+
+</header>
+```
+
+</div>
