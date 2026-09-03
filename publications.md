@@ -3,17 +3,6 @@ title: Publication
 permalink: /publication/
 ---
 
----
-
-title: Publication
-permalink: /publication/
-------------------------
-
----
-
-title: Publication
-permalink: /publication/
-------------------------
 
 # Publications
 
