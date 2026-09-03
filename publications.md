@@ -9,6 +9,12 @@ title: Publication
 permalink: /publication/
 ------------------------
 
+---
+
+title: Publication
+permalink: /publication/
+------------------------
+
 # Publications
 
 ## 2026
@@ -97,11 +103,59 @@ permalink: /publication/
    M Wardat, A Al-Alaj
    *IEEE Access*, 12, 50321–50334, 2024.
 
-## Other
+## 2023
 
-1. **Replication Package of Paper Titled: "Leveraging Data Characteristics for Bug Localization in Deep Learning Programs"**
-   R Manke, M Wardat, F Khomh, H Rajan
-   *Zenodo*.
+1. **An effective data-driven approach for localizing deep learning faults**
+   M Wardat, BD Cruz, W Le, H Rajan
+   *arXiv preprint arXiv:2307.08947*, 2023.
+
+2. **Characterizing bugs in Python and R data analytics programs**
+   S Ahmed, M Wardat, H Bagheri, BD Cruz, H Rajan
+   *arXiv preprint arXiv:2306.08632*, 2023.
+
+## 2021
+
+1. **DeepDiagnosis: Automatically Diagnosing Faults and Recommending Actionable Fixes in Deep Learning Programs**
+   M Wardat, BD Cruz, W Le, H Rajan
+   *2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE)*, 2021.
+
+2. **The Art and Practice of Data Science Pipelines: A Comprehensive Study of Data Science Pipelines In Theory, In-The-Small, and In-The-Large**
+   S Biswas, M Wardat, H Rajan
+   *2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE)*, 2021.
+
+3. **DeepLocalize: Fault Localization for Deep Neural Networks**
+   M Wardat, W Le, H Rajan
+   *2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE)*, 2021.
+
+## 2018
+
+1. **Cloud data centers revenue maximization using server consolidation: Modeling and evaluation**
+   M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah
+   *IEEE INFOCOM 2018 – IEEE Conference on Computer Communications Workshops*, 2018.
+
+## 2016
+
+1. **Sentiment analysis for Arabizi text**
+   RM Duwairi, M Alfaqeh, M Wardat, A Alrabadi
+   *2016 7th International Conference on Information and Communication Systems*, 2016.
+
+## 2015
+
+1. **Optimizing expansion strategies for ultrascale cloud computing data centers**
+   M Al-Ayyoub, M Wardat, Y Jararweh, AA Khreishah
+   *Simulation Modelling Practice and Theory*, 58, 15–29, 2015.
+
+## 2014
+
+1. **Topical search engine for Internet of Things**
+   M Faqeeh, M Al-Ayyoub, M Wardat, I Hmeidi, Y Jararweh
+   *2014 IEEE/ACS 11th International Conference on Computer Systems and Applications*, 2014.
+
+2. **To build or not to build? Addressing the expansion strategies of cloud providers**
+   M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah
+   *2014 International Conference on Future Internet of Things and Cloud*, 477–482, 2014.
+
+
 
 
 
