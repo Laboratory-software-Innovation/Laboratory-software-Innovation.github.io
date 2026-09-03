@@ -1,0 +1,54 @@
+<div class="col-sm-6">
+  <div class="media team-member">
+    {% if include.image %}
+      <div class="media-left media-middle">
+        {% if include.url %}<a href="{{ include.url }}">{% endif %}
+        <img class="media-object team-avatar" src="{{ site.baseurl }}{{ include.image }}" alt="{{ include.name }}">
+        {% if include.url %}</a>{% endif %}
+      </div>
+    {% else %}
+      <div class="media-left media-middle">
+        <div class="team-avatar team-avatar-fallback" aria-hidden="true">{{ include.initials }}</div>
+      </div>
+    {% endif %}
+
+    <div class="media-body">
+      <h5 class="media-heading team-name">
+        {% if include.url %}
+          <a href="{{ include.url }}">{{ include.name }}</a>
+        {% else %}
+          {{ include.name }}
+        {% endif %}
+      </h5>
+      <p class="team-role">{{ include.role }}</p>
+      {% if include.twitter or include.linkedin or include.github or include.website or include.scholar or include.orcid or include.researchgate or include.email %}
+      <ul class="list-inline list-unstyled team-social">
+        {% if include.twitter %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.twitter }}" aria-label="{{ include.name }} on Twitter"><i class="fab fa-twitter"></i></a></li>
+        {% endif %}
+        {% if include.linkedin %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.linkedin }}" aria-label="{{ include.name }} on LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+        {% endif %}
+        {% if include.github %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.github }}" aria-label="{{ include.name }} on GitHub"><i class="fab fa-github"></i></a></li>
+        {% endif %}
+        {% if include.website %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.website }}" aria-label="{{ include.name }} website"><i class="fas fa-globe"></i></a></li>
+        {% endif %}
+        {% if include.scholar %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.scholar }}" aria-label="{{ include.name }} on Google Scholar"><i class="fab fa-google"></i></a></li>
+        {% endif %}
+        {% if include.orcid %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.orcid }}" aria-label="{{ include.name }} on ORCID"><i class="fab fa-orcid"></i></a></li>
+        {% endif %}
+        {% if include.researchgate %}
+          <li><a target="_blank" rel="noopener noreferrer" href="{{ include.researchgate }}" aria-label="{{ include.name }} on ResearchGate"><i class="fab fa-researchgate"></i></a></li>
+        {% endif %}
+        {% if include.email %}
+          <li><a href="{{ include.email }}" aria-label="Email {{ include.name }}"><i class="far fa-envelope"></i></a></li>
+        {% endif %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>

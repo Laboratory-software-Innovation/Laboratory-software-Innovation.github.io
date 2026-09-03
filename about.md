@@ -8,7 +8,7 @@ permalink: /about/
 
 ### About Us
 
-The **Laboratory for Software Innovation (LSI)** at Oakland University is led by **Dr. Mohammad Wardat**. Our lab conducts research in software engineering, artificial intelligence, machine learning, and emerging computing technologies. We focus on developing innovative solutions that address real-world challenges and advance the state of the art in software systems and intelligent applications.
+The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University is led by **Dr. Mohammad Wardat**. Our lab conducts research in software engineering, artificial intelligence, machine learning, and emerging computing technologies. We focus on developing innovative solutions that address real-world challenges and advance the state of the art in software systems and intelligent applications.
 
 ### Research
 

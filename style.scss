@@ -483,6 +483,177 @@ tbody tr:nth-child(odd) th {
   padding-right: 1em;
 }
 
+.site-main {
+  padding-top: 6.75rem;
+  padding-bottom: 3rem;
+
+  @media (min-width: 40em) {
+    padding-top: 7.5rem;
+  }
+}
+
+.content.page {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.people-page {
+  max-width: 52rem;
+
+  a {
+    color: #e67e22;
+
+    &:hover,
+    &:focus {
+      color: #d35400;
+    }
+  }
+
+  .team-page-title {
+    color: #e67e22;
+    margin-bottom: 1rem;
+  }
+
+  .team-intro {
+    margin-bottom: 2.25rem;
+    line-height: 1.7;
+  }
+
+  .team-section-title {
+    color: #e67e22;
+    border-bottom: 2px solid #f5cba7;
+    padding-bottom: 0.55rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .team-avatar {
+    filter: none;
+    box-shadow: 0 0 0 3px #f5cba7;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 0 0 3px #e67e22;
+      transform: translateY(-2px);
+    }
+  }
+
+  .team-name {
+    color: #e67e22;
+
+    a {
+      color: #e67e22;
+
+      &:hover,
+      &:focus {
+        color: #d35400;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .team-social a {
+    color: #e67e22;
+
+    &:hover,
+    &:focus {
+      color: #d35400;
+      text-decoration: none;
+    }
+  }
+}
+
+.team-page-title {
+  margin-bottom: 2rem;
+}
+
+.team-section-title {
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+}
+
+.team-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0.5rem;
+}
+
+.team-member {
+  margin-bottom: 2.75rem;
+  min-height: 100px;
+}
+
+.team-member .media-left {
+  padding-right: 1.15rem;
+}
+
+.team-avatar {
+  width: 100px;
+  height: 100px;
+  max-width: 100px;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%);
+  border-radius: 50%;
+  margin: 0;
+  display: block;
+}
+
+.team-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e8e8;
+  color: #555;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  filter: none;
+}
+
+.team-name {
+  margin-top: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+
+  a {
+    color: #333;
+
+    &:hover,
+    &:focus {
+      color: #c42929;
+      text-decoration: none;
+    }
+  }
+}
+
+.team-role {
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.team-social {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+
+  li {
+    margin-bottom: 0;
+    margin-right: 0.55rem;
+  }
+
+  a {
+    color: #515151;
+
+    &:hover,
+    &:focus {
+      color: #268bd2;
+      text-decoration: none;
+    }
+  }
+}
+
 .list-post-title img {
   margin-bottom: 0.75em;
   margin-top: 1.25em;
@@ -509,13 +680,16 @@ tbody tr:nth-child(odd) th {
   margin-bottom: 0.6em;
 }
 
-.navbar-brand {
-  //font-weight: bold;
-  font-size: 20px;
-  font-weight: 300;
+// change font for navbar
+.navbar.navbar-default {
+  background-color: #fff;
+  border: none;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  margin-bottom: 0;
+  min-height: 64px;
 }
 
-// change font for navbar
 .navbar, .navbar-nav>li>a {
   background-color: white;
   font-family: 'Open Sans', sans-serif;
@@ -524,11 +698,57 @@ tbody tr:nth-child(odd) th {
   font-size: 80%;
 }
 
+.navbar-default .navbar-nav > li > a {
+  color: #666;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: #e67e22;
+  background-color: transparent;
+}
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: #e67e22;
+  background-color: transparent;
+  border-bottom-color: #e67e22;
+  font-weight: 600;
+}
+
+.navbar-brand {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  height: auto;
+  font-size: 20px;
+  font-weight: 300;
+  color: #333 !important;
+}
+
 // fix menu bar spacing for mobile
 @media(max-width: 40em){
   .navbar-nav>li>a {
-    padding: 0.75em 0 0.5em 2.5em;
+    padding: 0.85em 0 0.65em 2.5em;
     font-size: 15px;
+  }
+
+  .navbar-default .navbar-nav > li > a {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    padding-left: 2.25em;
+  }
+
+  .navbar-default .navbar-nav > .active > a,
+  .navbar-default .navbar-nav > .active > a:hover,
+  .navbar-default .navbar-nav > .active > a:focus {
+    border-left-color: #e67e22;
+    border-bottom-color: transparent;
+    background-color: #fff8f0;
   }
 
   // fix menu scroll along x axis
@@ -546,4 +766,5 @@ tbody tr:nth-child(odd) th {
 .navbar-toggle, .navbar-default .navbar-toggle:hover {
   border: none;
   background-color: #FFF;
+  margin-top: 14px;
 }

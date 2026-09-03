@@ -8,7 +8,7 @@ permalink: /join/
 
 ## Join the Laboratory for Software Innovation (LSI)
 
-The **Laboratory for Software Innovation (LSI)** at Oakland University's Department of Computer Science and Engineering is seeking a motivated and research-oriented **PhD student** to join the **Computer Science & Informatics PhD Program** beginning in **Winter 2027**.
+The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University's Department of Computer Science and Engineering is seeking a motivated and research-oriented **PhD student** to join the **Computer Science & Informatics PhD Program** beginning in **Winter 2027**.
 
 ### Fully Funded PhD Position – Winter 2027
 

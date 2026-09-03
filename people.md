@@ -3,59 +3,50 @@
 title: People
 
 permalink: /people/
+page_class: people-page
 
 ---
 
-### Lab Members
+<h1 class="team-page-title">People</h1>
 
-The **Laboratory for Software Innovation (LSI)** at Oakland University is led by **Dr. Mohammad Wardat**. Our lab brings together researchers interested in software engineering, artificial intelligence, machine learning, and intelligent software systems.
+<p class="team-intro">
+The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University is led by <b>Dr. Mohammad Wardat</b>. Our lab brings together researchers interested in software engineering, artificial intelligence, machine learning, and intelligent software systems.
+</p>
 
-### Principal Investigator
+<h2 class="team-section-title" id="principal-investigator">Principal Investigator</h2>
 
-<div class="content list people">
-
-  <div class="list-item-people">
-    <p class="list-post-title">
-      {% assign profile = site.people | where: "name", "Mohammad Wardat" | first %}
-      {% if profile.avatar %}
-        <a href="{{ site.baseurl }}{{ profile.url }}">
-          <img class="profile-thumbnail" src="{{site.baseurl}}/images/people/{{profile.avatar}}">
-        </a>
-      {% endif %}
-      <a class="name" href="{{ site.baseurl }}{{ profile.url }}">Dr. Mohammad Wardat</a>
-    </p>
+<div class="team-list">
+  <div class="row">
+    {% include person-card.html
+      name="Dr. Mohammad Wardat"
+      role="Principal Investigator"
+      image="/images/people/dr-wardat.jpg"
+      website="https://wardat.github.io/"
+      scholar="https://scholar.google.com/citations?user=04sYwigAAAAJ"
+      email="mailto:wardat@oakland.edu"
+    %}
   </div>
-
 </div>
 
-<hr>
+<h2 class="team-section-title" id="graduate-students">Graduate Students</h2>
 
-### Graduate Students
-
-<div class="content list people">
-
-  <div class="list-item-people">
-    <p class="list-post-title">
-      {% assign profile = site.people | where: "name", "Muhammad Anas Raza" | first %}
-      {% if profile.avatar %}
-        <a href="{{ site.baseurl }}{{ profile.url }}">
-          <img class="profile-thumbnail" src="{{site.baseurl}}/images/people/{{profile.avatar}}">
-        </a>
-      {% endif %}
-      <a class="name" href="{{ site.baseurl }}{{ profile.url }}">Muhammad Anas Raza</a>
-    </p>
+<div class="team-list">
+  <div class="row">
+    {% include person-card.html
+      name="Muhammad Anas Raza"
+      role="Graduate Student"
+      image="/images/people/anas-raza.webp"
+      website="https://anas-rz.github.io/"
+      scholar="https://scholar.google.com/citations?user=t6CivfwAAAAJ&hl=en&oi=sra"
+      email="mailto:mraza@oakland.edu"
+    %}
+    {% include person-card.html
+      name="Niful Islam"
+      role="Graduate Student"
+      image="/images/people/nifulislam.jpeg"
+      website="https://nifulislam.github.io/"
+      scholar="https://scholar.google.com/citations?user=Wd78nMUAAAAJ&hl=en&oi=ao"
+      email="mailto:islam3@oakland.edu"
+    %}
   </div>
-
-  <div class="list-item-people">
-    <p class="list-post-title">
-      {% assign profile = site.people | where: "name", "Niful Islam" | first %}
-      {% if profile.avatar %}
-        <a href="{{ site.baseurl }}{{ profile.url }}">
-          <img class="profile-thumbnail" src="{{site.baseurl}}/images/people/{{profile.avatar}}">
-        </a>
-      {% endif %}
-      <a class="name" href="{{ site.baseurl }}{{ profile.url }}">Niful Islam</a>
-    </p>
-  </div>
-
 </div>
