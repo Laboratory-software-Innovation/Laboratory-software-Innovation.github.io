@@ -1,9 +1,3 @@
----
-
-title: Publication
-permalink: /publication/
-------------------------
-
 # Publications
 
 ## 2026
