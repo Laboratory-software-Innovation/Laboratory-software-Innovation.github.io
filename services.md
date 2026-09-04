@@ -2,7 +2,7 @@
 
 layout: default
 title: Services
----------------
+---
 
 <style>
 .services-page {
@@ -123,7 +123,7 @@ title: Services
 
   <div class="services-content">
 
-```
+
 <section class="service-section">
   <h2 class="service-section-title">
     University/Department Service
@@ -269,7 +269,7 @@ title: Services
 
   </div>
 </section>
-```
+
 
   </div>
 
