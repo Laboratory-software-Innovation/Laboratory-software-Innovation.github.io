@@ -1,7 +1,8 @@
 ---
+
 layout: default
 title: Services
----
+---------------
 
 <style>
 .services-page {
@@ -29,11 +30,31 @@ title: Services
   font-size: 15px;
 }
 
-.services-grid {
+.services-content {
   background: #fff;
   border-left: 1px solid #c9dfea;
   border-right: 1px solid #c9dfea;
   padding: 25px;
+}
+
+.service-section {
+  margin-bottom: 35px;
+}
+
+.service-section:last-child {
+  margin-bottom: 0;
+}
+
+.service-section-title {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #c9dfea;
+}
+
+.services-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -42,7 +63,7 @@ title: Services
 .service-card {
   border: 1px solid #e1e8ec;
   border-radius: 8px;
-  padding: 22px;
+  padding: 20px;
   text-align: left;
   background: #fff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -54,16 +75,22 @@ title: Services
 }
 
 .service-card h2 {
-  margin: 0 0 10px;
-  font-size: 19px;
+  margin: 0 0 8px;
+  font-size: 17px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.service-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #555;
+.service-date {
+  display: inline-block;
+  margin-top: 4px;
+  color: #5d8aa8;
+  background: #f0f8ff;
+  border: 1px solid #c9dfea;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .services-footer {
@@ -89,24 +116,160 @@ title: Services
   <div class="services-header">
     <h1>Services</h1>
     <p>
-      Research, academic, and professional services provided by the
+      University, departmental, and professional service activities of the
       Laboratory for Software Innovation.
     </p>
   </div>
 
+  <div class="services-content">
+
+```
+<section class="service-section">
+  <h2 class="service-section-title">
+    University/Department Service
+  </h2>
+
   <div class="services-grid">
 
-    {% for service in site.data.services %}
     <article class="service-card">
-
-      <h2>{{ service.title }}</h2>
-
-      <p>
-        {{ service.description }}
-      </p>
-
+      <h2>
+        Member of Executive Committee, School of Engineering and Computer Science
+      </h2>
+      <div class="service-date">2025</div>
     </article>
-    {% endfor %}
+
+    <article class="service-card">
+      <h2>
+        Member of Graduate Program Committee, Department of Computer Science
+      </h2>
+      <div class="service-date">2023–2025</div>
+    </article>
+
+    <article class="service-card">
+      <h2>
+        Member of Faculty Search Committee, Department of Computer Science
+      </h2>
+      <div class="service-date">2024, 2026</div>
+    </article>
+
+  </div>
+</section>
+
+<section class="service-section">
+  <h2 class="service-section-title">
+    Professional Service
+  </h2>
+
+  <div class="services-grid">
+
+    <article class="service-card">
+      <h2>PC Member for LLMTrust 2026 Workshop</h2>
+      <div class="service-date">Mar 2026</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for Automated Software Engineering Journal</h2>
+      <div class="service-date">Mar 2026</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for REU Symposium 2025</h2>
+      <div class="service-date">Sep 2025</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for SEKE’25 Conference</h2>
+      <div class="service-date">Jun 2025</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Associate Editor for Cluster Computing Journal</h2>
+      <div class="service-date">Oct 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for Journal of Software: Evolution and Process</h2>
+      <div class="service-date">Sep 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for IEEE Access Journal</h2>
+      <div class="service-date">Jun 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for Internetware’24 Conference</h2>
+      <div class="service-date">Jun 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for Software Quality Journal</h2>
+      <div class="service-date">Apr 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for EMSE Journal</h2>
+      <div class="service-date">Apr 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for FSE-Demonstrations-track’24 Conference</h2>
+      <div class="service-date">Jan 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for DeepTest’24 Workshop</h2>
+      <div class="service-date">Jan 2024</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for FSE’24 Conference</h2>
+      <div class="service-date">Sep 2023</div>
+    </article>
+
+    <article class="service-card">
+      <h2>PC Member for SEKE’24 Conference</h2>
+      <div class="service-date">Sep 2023</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for TSE Journal</h2>
+      <div class="service-date">Apr 2023</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Junior PC Member for MSR’23 Conference</h2>
+      <div class="service-date">Dec 2022</div>
+    </article>
+
+    <article class="service-card">
+      <h2>External Reviewer for ASE’21 Conference</h2>
+      <div class="service-date">Jun 2022</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Reviewer for TOSEM Journal</h2>
+      <div class="service-date">Dec 2021</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Student Volunteer at the SPLASH’21 Conference (Chicago, IL)</h2>
+      <div class="service-date">Nov 2021</div>
+    </article>
+
+    <article class="service-card">
+      <h2>Student Volunteer at the SPLASH’20 Conference (Virtual)</h2>
+      <div class="service-date">Nov 2020</div>
+    </article>
+
+    <article class="service-card">
+      <h2>External Reviewer for ASE’19 Conference</h2>
+      <div class="service-date">Jun 2019</div>
+    </article>
+
+  </div>
+</section>
+```
 
   </div>
 
