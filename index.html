@@ -1,66 +1,435 @@
 ---
+
 ## layout: default
+
 ---
 
-<div class='container'>
-    <header class="masthead text-center">
+<style>
+  .lsi-home {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
 
-  <p style="text-align: justify; margin: 20px auto; max-width: 90%; line-height: 1.6;">
-  <strong>The Laboratory for Software Innovation (LSI) at Oakland University, led by Dr. Mohammad Wardat, advances research in software engineering, artificial intelligence, machine learning, cybersecurity, and intelligent computing systems. Our mission is to develop innovative technologies that address real-world challenges while fostering interdisciplinary collaboration and research excellence. Through cutting-edge research, industry partnerships, and student mentorship, we strive to create impactful software solutions and prepare the next generation of technology leaders.</strong>
-  </p>
+  /* Introduction */
+  .lsi-intro {
+    text-align: justify;
+    margin: 20px auto;
+    max-width: 90%;
+    line-height: 1.6;
+  }
 
-  <p style="text-align: justify; margin: 20px auto; max-width: 90%; line-height: 1.6;">
-  LSI serves as a collaborative research environment where faculty, graduate students, and undergraduate researchers work together on innovative projects in software systems and intelligent technologies. Our research focuses on designing reliable, secure, and scalable software solutions while exploring emerging areas such as artificial intelligence, cloud computing, data science, and cybersecurity. By combining theoretical foundations with practical applications, we aim to contribute meaningful advances to both academia and industry.
-  <!-- </p>
+  .lsi-research {
+    margin-top: 10px;
+    line-height: 1.8;
+  }
 
-  <img class='img-responsive center-block' src="/images/lab/lsi_group_photo.jpg" width="50%" height="50%" />
+  .lsi-links {
+    margin-top: 25px;
+    text-align: center;
+  }
 
-  <p> -->
-  <i>Software Engineering and Software Quality.<br>
-  Artificial Intelligence and Machine Learning.<br>
-  Cybersecurity and Secure Software Systems.<br>
-  Data Science, Cloud Computing, and Intelligent Applications.</i>
+  .lsi-links a {
+    margin: 0 12px;
+  }
 
-  <span style="display: block; margin-bottom: 3em"></span>
+  /* Recent News */
+  .recent-news {
+    margin: 50px auto 0;
+    max-width: 95%;
+    background: #f0f8ff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #c9dfea;
+  }
 
-  <a href="https://github.com/Laboratory-software-Innovation"><i class="fab fa-github"></i> GitHub</a>&nbsp;&nbsp;&nbsp;
-  <a href="mailto:wardat@oakland.edu"><i class="far fa-envelope"></i> Contact Us</a>
-  </p>
+  .recent-news-header {
+    text-align: left;
+    margin-bottom: 25px;
+  }
 
-  <div class="w3-container" style="background: #f0f8ff; padding: 25px; border-radius:10px; border: 1px solid #5d8aa8">
-    <div style="text-align:left">
-      <h3>Recent News</h3>
-      <u>Latest updates from the Laboratory for Software Innovation</u>
-      <span style="display: block; margin-bottom: 1em"></span>
-      <div class="news">
-          {% capture now %}{{'now' | date: '%s' | minus: 7776000 %}}{% endcapture %}
-          <ul style="list-style-position:outside;padding:20px">
-            {% for new in site.data.news %}
-              {% capture date %}{{new.date | date: '%s' | plus: 0 %}}{% endcapture %}
-              {% if date > now %}
-                <li>
-                  <span>
-                    {{ new.details }}
-                  </span>
-                </li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-      </div>
-    </div>
+  .recent-news-header h3 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .recent-news-header p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+  }
+
+  .news-list {
+    margin-top: 20px;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+
+  .news-date {
+    text-align: right;
+    padding-top: 15px;
+    color: #5d8aa8;
+  }
+
+  .news-date .month {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .news-date .day {
+    display: block;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .news-date .year {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .news-card {
+    background: #fff;
+    border: 1px solid #e2e8ec;
+    border-radius: 8px;
+    padding: 15px 18px;
+    line-height: 1.55;
+    transition: all 0.2s ease;
+  }
+
+  .news-card:hover {
+    border-color: #5d8aa8;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .news-card p {
+    margin: 0;
+  }
+
+  /* View All News */
+  .all-news {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .all-news a {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid #5d8aa8;
+    border-radius: 6px;
+    color: #5d8aa8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .all-news a:hover {
+    background: #5d8aa8;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* Footer */
+  .lsi-address {
+    text-align: center;
+    margin: 50px 0 40px;
+    line-height: 1.7;
+  }
+
+  /* Mobile */
+  @media (max-width: 650px) {
+
+    .recent-news {
+      padding: 22px 18px;
+    }
+
+    .news-item {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .news-date {
+      text-align: left;
+      padding-top: 0;
+      padding-left: 5px;
+    }
+
+    .news-date .month,
+    .news-date .day,
+    .news-date .year {
+      display: inline;
+      margin-right: 4px;
+    }
+
+    .news-date .day {
+      font-size: 15px;
+    }
+
+    .news-date .month {
+      font-size: 12px;
+    }
+
+    .news-date .year {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div class="container lsi-home">
+
+  <header class="masthead text-center">
+
+```
+<p class="lsi-intro">
+  <strong>
+    The Laboratory for Software Innovation (LSI) at Oakland University,
+    led by Dr. Mohammad Wardat, advances research in software engineering,
+    artificial intelligence, machine learning, cybersecurity, and intelligent
+    computing systems. Our mission is to develop innovative technologies that
+    address real-world challenges while fostering interdisciplinary collaboration
+    and research excellence. Through cutting-edge research, industry partnerships,
+    and student mentorship, we strive to create impactful software solutions and
+    prepare the next generation of technology leaders.
+  </strong>
+</p>
+
+<p class="lsi-intro">
+  LSI serves as a collaborative research environment where faculty, graduate
+  students, and undergraduate researchers work together on innovative projects
+  in software systems and intelligent technologies. Our research focuses on
+  designing reliable, secure, and scalable software solutions while exploring
+  emerging areas such as artificial intelligence, cloud computing, data science,
+  and cybersecurity. By combining theoretical foundations with practical
+  applications, we aim to contribute meaningful advances to both academia
+  and industry.
+</p>
+
+<p class="lsi-intro lsi-research">
+  <i>
+    Software Engineering and Software Quality.<br>
+    Artificial Intelligence and Machine Learning.<br>
+    Cybersecurity and Secure Software Systems.<br>
+    Data Science, Cloud Computing, and Intelligent Applications.
+  </i>
+</p>
+
+<div class="lsi-links">
+  <a href="https://github.com/Laboratory-software-Innovation">
+    <i class="fab fa-github"></i> GitHub
+  </a>
+
+  <a href="mailto:wardat@oakland.edu">
+    <i class="far fa-envelope"></i> Contact Us
+  </a>
+</div>
+
+
+<style>
+  .recent-news {
+    margin: 45px auto 0;
+    max-width: 95%;
+  }
+
+  .recent-news-header {
+    background: #f0f8ff;
+    border: 1px solid #c9dfea;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 18px 25px;
+    text-align: left;
+  }
+
+  .recent-news-header h3 {
+    margin: 0 0 5px;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .recent-news-header p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+  }
+
+  .news-list {
+    background: #fff;
+    border-left: 1px solid #c9dfea;
+    border-right: 1px solid #c9dfea;
+    padding: 8px 18px;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 22px;
+    padding: 15px 8px;
+    border-bottom: 1px solid #e8e8e8;
+    text-align: left;
+  }
+
+  .news-item:last-child {
+    border-bottom: none;
+  }
+
+  .news-date {
+    text-align: right;
+    color: #5d8aa8;
+    padding-top: 2px;
+    line-height: 1.15;
+  }
+
+  .news-date .month {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  .news-date .day {
+    display: block;
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  .news-date .year {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .news-card {
+    padding: 0 5px;
+    margin: 0;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .news-card p {
+    margin: 0;
+  }
+
+  .all-news {
+    background: #f0f8ff;
+    border: 1px solid #c9dfea;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .all-news a {
+    color: #5d8aa8;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .all-news a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 650px) {
+
+    .recent-news {
+      max-width: 100%;
+    }
+
+    .recent-news-header {
+      padding: 16px 20px;
+    }
+
+    .news-list {
+      padding: 8px 12px;
+    }
+
+    .news-item {
+      grid-template-columns: 80px 1fr;
+      gap: 15px;
+      padding: 14px 5px;
+    }
+
+    .news-date .day {
+      font-size: 22px;
+    }
+
+    .news-card {
+      padding: 0 3px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="recent-news">
+
+  <div class="recent-news-header">
+    <h3>Recent News</h3>
+    <p>Latest updates from the Laboratory for Software Innovation</p>
   </div>
 
-  <span style="display: block; margin-bottom: 3em"></span>
+  <div class="news-list">
 
-  <span style="display: block; margin-bottom: 3em"></span>
+{% assign news_items = site.data.news | sort: "date" | reverse %}
+{% assign recent_cutoff = site.time | date: "%s" | minus: 7776000 %}
+{% assign news_count = 0 %}
 
+{% for new in news_items %}
+
+  {% assign news_date = new.date | date: "%s" | plus: 0 %}
+
+  {% if news_date > recent_cutoff and news_count < 5 %}
+
+    <article class="news-item">
+
+      <div class="news-date">
+        <span class="month">{{ new.date | date: "%B" }}</span>
+        <span class="day">{{ new.date | date: "%-d" }}</span>
+        <span class="year">{{ new.date | date: "%Y" }}</span>
+      </div>
+
+      <div class="news-card">
+        <p>{{ new.details }}</p>
+      </div>
+
+    </article>
+
+    {% assign news_count = news_count | plus: 1 %}
+
+  {% endif %}
+
+{% endfor %}
+
+  </div>
+
+  <div class="all-news">
+    <a href="{{ '/news/' | relative_url }}">
+      View All News →
+    </a>
+  </div>
+
+</div>
+
+
+
+
+<div class="lsi-address">
   Department of Computer Science and Engineering<br>
   Oakland University<br>
   Rochester Hills, Michigan, USA
+</div>
+```
 
-  <span style="display: block; margin-bottom: 3em"></span>
-
-</header>
-
+  </header>
 
 </div>
