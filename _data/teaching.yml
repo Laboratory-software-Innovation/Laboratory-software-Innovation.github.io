@@ -1,0 +1,20 @@
+- course: "CSI 4310"
+  title: "Introduction to Software Engineering"
+  instructor: "Dr. Mohammad Wardat"
+  semester: "Fall"
+  year: 2026
+  description: "Introduction to fundamental principles, practices, and methodologies of software engineering."
+
+- course: "CSI 5450"
+  title: "Software Engineering"
+  instructor: "Dr. Mohammad Wardat"
+  semester: "Fall"
+  year: 2026
+  description: "Advanced concepts in software development, software architecture, testing, maintenance, and quality assurance."
+
+- course: "CSI 5500"
+  title: "Artificial Intelligence"
+  instructor: "Dr. Mohammad Wardat"
+  semester: "Winter"
+  year: 2027
+  description: "Introduction to artificial intelligence concepts, algorithms, and practical applications."

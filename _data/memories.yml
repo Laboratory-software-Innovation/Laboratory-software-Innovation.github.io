@@ -1,0 +1,19 @@
+- image: "/images/gallery/lsi_group_photo.jpg"
+  date: "2026-09-01"
+  caption: "Laboratory for Software Innovation research group."
+
+- image: "/images/gallery/phd_proposal.jpg"
+  date: "2026-09-01"
+  caption: "LSI members at the PhD proposal presentation."
+
+- image: "/images/gallery/research_meeting.jpg"
+  date: "2026-08-15"
+  caption: "LSI research meeting."
+
+- image: "/images/gallery/conference.jpg"
+  date: "2026-07-20"
+  caption: "LSI researchers presenting their work at a conference."
+
+- image: "/images/gallery/lab_members.jpg"
+  date: "2026-06-10"
+  caption: "Members of the Laboratory for Software Innovation."
