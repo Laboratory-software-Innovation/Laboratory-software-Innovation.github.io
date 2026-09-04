@@ -1,3 +1,4 @@
+```html
 ---
 layout: default
 title: Teaching
@@ -76,6 +77,7 @@ title: Teaching
   color: #5d8aa8;
   font-size: 13px;
   font-weight: 600;
+  text-align: center;
 }
 
 .course-instructor {
@@ -122,11 +124,11 @@ title: Teaching
 
   .course-semester {
     white-space: normal;
+    text-align: left;
   }
 }
 </style>
 
-```html
 <div class="teaching-page">
 
   <div class="teaching-header">
@@ -136,135 +138,75 @@ title: Teaching
 
   <div class="teaching-list">
 
-    <!-- CSI-2300 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-2300</div>
           <h2 class="course-title">Object Oriented Computing I</h2>
         </div>
-        <div class="course-semester">Winter 2026</div>
+        <div class="course-semester">
+          Fall 2025 · Winter 2026
+        </div>
       </div>
     </article>
 
-    <!-- CSI-4370/5370 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-4370/5370</div>
           <h2 class="course-title">Software Verification and Testing</h2>
         </div>
-        <div class="course-semester">Winter 2026</div>
-      </div>
-    </article>
-
-    <!-- CSI-2300 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-2300</div>
-          <h2 class="course-title">Object Oriented Computing I</h2>
+        <div class="course-semester">
+          Winter 2024 · Winter 2025 · Winter 2026
         </div>
-        <div class="course-semester">Fall 2025</div>
       </div>
     </article>
 
-    <!-- CSI-4170/5170 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-4170/5170</div>
-          <h2 class="course-title">Machine Learning</h2>
-        </div>
-        <div class="course-semester">Fall 2025</div>
-      </div>
-    </article>
-
-    <!-- CSI-8999 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-8999</div>
           <h2 class="course-title">Doctoral Dissertation Research</h2>
         </div>
-        <div class="course-semester">Fall 2025</div>
-      </div>
-    </article>
-
-    <!-- CSI-4370/5370 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-4370/5370</div>
-          <h2 class="course-title">Software Verification and Testing</h2>
+        <div class="course-semester">
+          Winter 2025 · Fall 2025
         </div>
-        <div class="course-semester">Winter 2025</div>
       </div>
     </article>
 
-    <!-- CSI-7970 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-7970</div>
-          <h2 class="course-title">Independent Study</h2>
-        </div>
-        <div class="course-semester">Winter 2025</div>
-      </div>
-    </article>
-
-    <!-- CSI-8999 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-8999</div>
-          <h2 class="course-title">Doctoral Dissertation Research</h2>
-        </div>
-        <div class="course-semester">Winter 2025</div>
-      </div>
-    </article>
-
-    <!-- CSI-4170/5170 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-4170/5170</div>
           <h2 class="course-title">Machine Learning</h2>
         </div>
-        <div class="course-semester">Fall 2024</div>
+        <div class="course-semester">
+          Fall 2024 · Fall 2025
+        </div>
       </div>
     </article>
 
-    <!-- CSI-7970 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-7970</div>
           <h2 class="course-title">Independent Study</h2>
         </div>
-        <div class="course-semester">Fall 2024</div>
-      </div>
-    </article>
-
-    <!-- CSI-4370/5370 -->
-    <article class="course-item">
-      <div class="course-top">
-        <div>
-          <div class="course-code">CSI-4370/5370</div>
-          <h2 class="course-title">Software Verification and Testing</h2>
+        <div class="course-semester">
+          Fall 2024 · Winter 2025
         </div>
-        <div class="course-semester">Winter 2024</div>
       </div>
     </article>
 
-    <!-- CSI-1420 -->
     <article class="course-item">
       <div class="course-top">
         <div>
           <div class="course-code">CSI-1420</div>
           <h2 class="course-title">Intro to C Programming &amp; Unix</h2>
         </div>
-        <div class="course-semester">Fall 2023</div>
+        <div class="course-semester">
+          Fall 2023
+        </div>
       </div>
     </article>
 
