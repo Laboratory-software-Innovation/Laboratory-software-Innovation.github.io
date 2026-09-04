@@ -54,6 +54,25 @@ The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University is led
 <h2 class="team-section-title" id="reu-students">REU Students</h2>
 
 <div class="team-list">
+
+  <!-- 2025 -->
+  <h3 class="team-year">2025</h3>
+  <div class="row">
+    {% include person-card.html
+      name="Illya Gordyy"
+      role="REU Student, California State University"
+      period="May 2025 – July 2025"
+    %}
+
+    {% include person-card.html
+      name="Estevan Rendon"
+      role="REU Student, Oakland University"
+      period="May 2025 – July 2025"
+    %}
+  </div>
+
+  <!-- 2024 -->
+  <h3 class="team-year">2024</h3>
   <div class="row">
     {% include person-card.html
       name="Elijah Mansur"
@@ -61,25 +80,11 @@ The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University is led
       period="May 2024 – July 2024"
     %}
 
-```
-{% include person-card.html
-  name="Abdul Haq Ayantayo"
-  role="REU Student, Wayne State University"
-  period="May 2024 – July 2024"
-%}
-
-{% include person-card.html
-  name="Illya Gordyy"
-  role="REU Student, California State University"
-  period="May 2025 – July 2025"
-%}
-
-{% include person-card.html
-  name="Estevan Rendon"
-  role="REU Student, Oakland University"
-  period="May 2025 – July 2025"
-%}
-```
-
+    {% include person-card.html
+      name="Abdul Haq Ayantayo"
+      role="REU Student, Wayne State University"
+      period="May 2024 – July 2024"
+    %}
   </div>
+
 </div>
