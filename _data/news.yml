@@ -1,10 +1,20 @@
 - date: 2026-09-04
-  details: "Our paper accepted at Empirical Software Engineering (EMSE) journal."
+  paper: "Evaluating Large Language Models for Automated Deep Learning Bug Labeling from Stack Overflow Posts"
+  details: "accepted at Empirical Software Engineering (EMSE) journal."
 
 - date: 2026-09-01
   details: "Muhammad Anas Raza successfully presented his PhD proposal."
 
+- date: 2026-06-16
+  paper: "When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling"
+  details: "accepted at the 37th IEEE International Symposium on Software Reliability Engineering (ISSRE)."
+
+- date: 2026-03-12
+  paper: "SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents"
+  details: "accepted at Evaluation and Assessment in Software Engineering (EASE), 2026."
+
+- date: 2025-01-01
+  details: "Niful Islam joined Laboratory for Software Innovation."
 
 - date: 2024-05-05
   details: "Muhammad Anas Raza joined Laboratory for Software Innovation."
-

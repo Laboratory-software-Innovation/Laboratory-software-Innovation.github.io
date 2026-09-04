@@ -687,7 +687,34 @@ tbody tr:nth-child(odd) th {
   border-bottom: 1px solid #eee;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
   margin-bottom: 0;
-  min-height: 64px;
+  min-height: 48px;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+.navbar-inner > .navbar-header {
+  float: none;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.navbar-inner > .navbar-collapse {
+  float: none;
+  display: flex !important;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  max-height: none;
 }
 
 .navbar, .navbar-nav>li>a {
@@ -698,10 +725,25 @@ tbody tr:nth-child(odd) th {
   font-size: 80%;
 }
 
+.navbar-default .navbar-nav {
+  float: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.navbar-default .navbar-nav > li {
+  float: none;
+}
+
 .navbar-default .navbar-nav > li > a {
   color: #666;
-  padding-top: 22px;
-  padding-bottom: 22px;
+  padding: 14px 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   border-bottom: 2px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -722,25 +764,56 @@ tbody tr:nth-child(odd) th {
 }
 
 .navbar-brand {
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding: 12px 0.5rem 12px 0;
   height: auto;
-  font-size: 20px;
-  font-weight: 300;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: #333 !important;
+  float: none;
 }
 
 // fix menu bar spacing for mobile
-@media(max-width: 40em){
+@media(max-width: 56em){
+  .navbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .navbar-toggle {
+    display: block;
+    float: right;
+    margin: 8px 0;
+  }
+
+  .navbar-inner > .navbar-collapse {
+    display: none !important;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar-inner > .navbar-collapse.in,
+  .navbar-inner > .navbar-collapse.collapsing {
+    display: flex !important;
+  }
+
+  .navbar-default .navbar-nav {
+    flex-direction: column;
+    align-items: stretch;
+    white-space: normal;
+    width: 100%;
+  }
+
   .navbar-nav>li>a {
-    padding: 0.85em 0 0.65em 2.5em;
+    padding: 0.85em 0 0.65em 1.25em;
     font-size: 15px;
   }
 
   .navbar-default .navbar-nav > li > a {
     border-bottom: none;
     border-left: 3px solid transparent;
-    padding-left: 2.25em;
+    padding: 0.75em 1em 0.75em 1.25em;
+    font-size: 0.85rem;
   }
 
   .navbar-default .navbar-nav > .active > a,
@@ -749,11 +822,6 @@ tbody tr:nth-child(odd) th {
     border-left-color: #e67e22;
     border-bottom-color: transparent;
     background-color: #fff8f0;
-  }
-
-  // fix menu scroll along x axis
-  .navbar-nav {
-    margin-right: 15px;
   }
 }
 
@@ -766,5 +834,5 @@ tbody tr:nth-child(odd) th {
 .navbar-toggle, .navbar-default .navbar-toggle:hover {
   border: none;
   background-color: #FFF;
-  margin-top: 14px;
+  margin-top: 8px;
 }

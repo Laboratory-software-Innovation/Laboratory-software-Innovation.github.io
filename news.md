@@ -90,6 +90,13 @@ permalink: /news/
     color: #333;
   }
 
+  .news-paper {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #1f3a4d;
+  }
+
   .news-card a {
     color: #337ab7;
   }
@@ -167,7 +174,6 @@ permalink: /news/
 
   <div class="news-list">
 
-```
 {% assign news_items = site.data.news | sort: "date" | reverse %}
 {% assign current_year = "" %}
 
@@ -212,7 +218,7 @@ permalink: /news/
 
     <div class="news-card">
       <p>
-        {{ new.details }}
+        {% if new.paper %}<cite class="news-paper">{{ new.paper }}</cite> {% endif %}{{ new.details }}
       </p>
     </div>
 
@@ -220,8 +226,9 @@ permalink: /news/
 
 {% endfor %}
 
-</div>
-```
+{% if current_year != "" %}
+  </div>
+{% endif %}
 
   </div>
 

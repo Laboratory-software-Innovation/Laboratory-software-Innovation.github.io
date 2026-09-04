@@ -116,6 +116,13 @@
     margin: 0;
   }
 
+  .news-paper {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #1f3a4d;
+  }
+
   /* View All News */
   .all-news {
     text-align: center;
@@ -189,7 +196,6 @@
 
   <header class="masthead text-center">
 
-```
 <p class="lsi-intro">
   <strong>
     The Laboratory for Software Innovation (LSI) at Oakland University,
@@ -320,6 +326,13 @@
     margin: 0;
   }
 
+  .news-paper {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #1f3a4d;
+  }
+
   .all-news {
     background: #f0f8ff;
     border: 1px solid #c9dfea;
@@ -399,7 +412,7 @@
       </div>
 
       <div class="news-card">
-        <p>{{ new.details }}</p>
+        <p>{% if new.paper %}<cite class="news-paper">{{ new.paper }}</cite> {% endif %}{{ new.details }}</p>
       </div>
 
     </article>
@@ -428,7 +441,6 @@
   Oakland University<br>
   Rochester Hills, Michigan, USA
 </div>
-```
 
   </header>
 
