@@ -66,10 +66,12 @@ title: Teaching
   margin: 0;
   font-size: 20px;
   font-weight: 600;
+  color: #333;
 }
 
 .course-semester {
-  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 45%;
   background: #f0f8ff;
   border: 1px solid #c9dfea;
   border-radius: 5px;
@@ -78,6 +80,7 @@ title: Teaching
   font-size: 13px;
   font-weight: 600;
   text-align: center;
+  line-height: 1.5;
 }
 
 .teaching-footer {
@@ -91,14 +94,19 @@ title: Teaching
   font-size: 14px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .teaching-page {
+    max-width: 95%;
+    margin: 25px auto;
+  }
+
   .course-top {
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .course-semester {
-    white-space: normal;
+    max-width: 100%;
     text-align: left;
   }
 }
@@ -120,7 +128,7 @@ title: Teaching
       <div class="course-code">CSI-2300</div>
       <h2 class="course-title">Object Oriented Computing I</h2>
     </div>
-    <div class="course-semester">Fall 2025 · Winter 2026</div>
+    <div class="course-semester">Fall 2025 &bull; Winter 2026</div>
   </div>
 </article>
 
@@ -130,17 +138,9 @@ title: Teaching
       <div class="course-code">CSI-4370/5370</div>
       <h2 class="course-title">Software Verification and Testing</h2>
     </div>
-    <div class="course-semester">Winter 2024 · Winter 2025 · Winter 2026</div>
-  </div>
-</article>
-
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">CSI-8999</div>
-      <h2 class="course-title">Doctoral Dissertation Research</h2>
+    <div class="course-semester">
+      Winter 2024 &bull; Winter 2025 &bull; Winter 2026
     </div>
-    <div class="course-semester">Winter 2025 · Fall 2025</div>
   </div>
 </article>
 
@@ -150,7 +150,7 @@ title: Teaching
       <div class="course-code">CSI-4170/5170</div>
       <h2 class="course-title">Machine Learning</h2>
     </div>
-    <div class="course-semester">Fall 2024 · Fall 2025</div>
+    <div class="course-semester">Fall 2024 &bull; Fall 2025</div>
   </div>
 </article>
 
@@ -160,7 +160,17 @@ title: Teaching
       <div class="course-code">CSI-7970</div>
       <h2 class="course-title">Independent Study</h2>
     </div>
-    <div class="course-semester">Fall 2024 · Winter 2025</div>
+    <div class="course-semester">Fall 2024 &bull; Winter 2025</div>
+  </div>
+</article>
+
+<article class="course-item">
+  <div class="course-top">
+    <div>
+      <div class="course-code">CSI-8999</div>
+      <h2 class="course-title">Doctoral Dissertation Research</h2>
+    </div>
+    <div class="course-semester">Winter 2025 &bull; Fall 2025</div>
   </div>
 </article>
 
