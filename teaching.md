@@ -66,12 +66,10 @@ title: Teaching
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  color: #333;
 }
 
 .course-semester {
-  flex-shrink: 0;
-  max-width: 45%;
+  white-space: normal;
   background: #f0f8ff;
   border: 1px solid #c9dfea;
   border-radius: 5px;
@@ -81,6 +79,7 @@ title: Teaching
   font-weight: 600;
   text-align: center;
   line-height: 1.5;
+  flex-shrink: 0;
 }
 
 .teaching-footer {
@@ -94,7 +93,7 @@ title: Teaching
   font-size: 14px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .teaching-page {
     max-width: 95%;
     margin: 25px auto;
@@ -102,11 +101,10 @@ title: Teaching
 
   .course-top {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .course-semester {
-    max-width: 100%;
     text-align: left;
   }
 }
@@ -122,65 +120,117 @@ title: Teaching
   <div class="teaching-list">
 
 ```
+<!-- CSI-2300 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-2300</div>
-      <h2 class="course-title">Object Oriented Computing I</h2>
+      <div class="course-code">
+        CSI-2300
+      </div>
+
+      <h2 class="course-title">
+        Object Oriented Computing I
+      </h2>
     </div>
-    <div class="course-semester">Fall 2025 &bull; Winter 2026</div>
+
+    <div class="course-semester">
+      Fall 2025 &bull; Winter 2026
+    </div>
   </div>
 </article>
 
+<!-- CSI-4370/5370 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-4370/5370</div>
-      <h2 class="course-title">Software Verification and Testing</h2>
+      <div class="course-code">
+        CSI-4370/5370
+      </div>
+
+      <h2 class="course-title">
+        Software Verification and Testing
+      </h2>
     </div>
+
     <div class="course-semester">
       Winter 2024 &bull; Winter 2025 &bull; Winter 2026
     </div>
   </div>
 </article>
 
+<!-- CSI-4170/5170 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-4170/5170</div>
-      <h2 class="course-title">Machine Learning</h2>
+      <div class="course-code">
+        CSI-4170/5170
+      </div>
+
+      <h2 class="course-title">
+        Machine Learning
+      </h2>
     </div>
-    <div class="course-semester">Fall 2024 &bull; Fall 2025</div>
+
+    <div class="course-semester">
+      Fall 2024 &bull; Fall 2025
+    </div>
   </div>
 </article>
 
+<!-- CSI-8999 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-7970</div>
-      <h2 class="course-title">Independent Study</h2>
+      <div class="course-code">
+        CSI-8999
+      </div>
+
+      <h2 class="course-title">
+        Doctoral Dissertation Research
+      </h2>
     </div>
-    <div class="course-semester">Fall 2024 &bull; Winter 2025</div>
+
+    <div class="course-semester">
+      Winter 2025 &bull; Fall 2025
+    </div>
   </div>
 </article>
 
+<!-- CSI-7970 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-8999</div>
-      <h2 class="course-title">Doctoral Dissertation Research</h2>
+      <div class="course-code">
+        CSI-7970
+      </div>
+
+      <h2 class="course-title">
+        Independent Study
+      </h2>
     </div>
-    <div class="course-semester">Winter 2025 &bull; Fall 2025</div>
+
+    <div class="course-semester">
+      Fall 2024 &bull; Winter 2025
+    </div>
   </div>
 </article>
 
+<!-- CSI-1420 -->
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">CSI-1420</div>
-      <h2 class="course-title">Intro to C Programming &amp; Unix</h2>
+      <div class="course-code">
+        CSI-1420
+      </div>
+
+      <h2 class="course-title">
+        Intro to C Programming &amp; Unix
+      </h2>
     </div>
-    <div class="course-semester">Fall 2023</div>
+
+    <div class="course-semester">
+      Fall 2023
+    </div>
   </div>
 </article>
 ```
