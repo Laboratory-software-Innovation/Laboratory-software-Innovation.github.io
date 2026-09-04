@@ -2,7 +2,7 @@
 
 layout: default
 title: Teaching
----------------
+---
 
 <style>
 .teaching-page {
@@ -119,7 +119,7 @@ title: Teaching
 
   <div class="teaching-list">
 
-```
+
 <!-- CSI-2300 -->
 <article class="course-item">
   <div class="course-top">
@@ -233,7 +233,7 @@ title: Teaching
     </div>
   </div>
 </article>
-```
+
 
   </div>
 
