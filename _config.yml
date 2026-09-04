@@ -32,6 +32,8 @@ nav:
     href:           "/people"
   - name:           "join us"
     href:           "/join"
+  - name:           "news"
+    href:           "/news"
   # - name:           "resources"
   #   href:           "/resources"
   # - name:           "C4R"
