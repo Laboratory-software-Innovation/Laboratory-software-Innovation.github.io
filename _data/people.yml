@@ -1,0 +1,56 @@
+# Lab roster. Edit this file to add/remove people — people.md renders it automatically.
+# `image` is optional — leave it blank/omitted and the card falls back to `initials`.
+# `email` must be a full mailto: link (the include uses it as-is, with no prefix added).
+# `url`, `twitter`, `linkedin`, `github`, `website`, `scholar`, `orcid`, `researchgate`
+# are all optional — omit any a person doesn't have.
+
+- section: "Principal Investigator"
+  anchor: principal-investigator
+  groups:
+    - members:
+        - name: "Dr. Mohammad Wardat"
+          role: "Principal Investigator"
+          image: "/images/people/dr-wardat.jpg"
+          initials: "MW"
+          website: "https://wardat.github.io/"
+          scholar: "https://scholar.google.com/citations?user=04sYwigAAAAJ"
+          email: "mailto:wardat@oakland.edu"
+
+- section: "Graduate Students"
+  anchor: graduate-students
+  groups:
+    - members:
+        - name: "Muhammad Anas Raza"
+          role: "Graduate Student"
+          image: "/images/people/anas-raza.webp"
+          initials: "MR"
+          website: "https://anas-rz.github.io/"
+          scholar: "https://scholar.google.com/citations?user=t6CivfwAAAAJ&hl=en&oi=sra"
+          email: "mailto:mraza@oakland.edu"
+        - name: "Niful Islam"
+          role: "Graduate Student"
+          image: "/images/people/nifulislam.jpeg"
+          initials: "NI"
+          website: "https://nifulislam.github.io/"
+          scholar: "https://scholar.google.com/citations?user=Wd78nMUAAAAJ&hl=en&oi=ao"
+          email: "mailto:islam3@oakland.edu"
+
+- section: "REU Students"
+  anchor: reu-students
+  groups:
+    - year: 2025
+      members:
+        - name: "Illya Gordyy"
+          role: "REU Student, California State University (May 2025 – July 2025)"
+          initials: "IG"
+        - name: "Estevan Rendon"
+          role: "REU Student, Oakland University (May 2025 – July 2025)"
+          initials: "ER"
+    - year: 2024
+      members:
+        - name: "Elijah Mansur"
+          role: "REU Student, Ohio State University (May 2024 – July 2024)"
+          initials: "EM"
+        - name: "Abdul Haq Ayantayo"
+          role: "REU Student, Wayne State University (May 2024 – July 2024)"
+          initials: "AA"
