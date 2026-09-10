@@ -3,142 +3,261 @@ title: Publication
 permalink: /publication/
 ---
 
-# Publications
+<div class="pub-page">
 
-## 2026
+  <header class="pub-masthead">
+    <h1>Publications</h1>
+    <p class="pub-intro">A running record of the lab's work — mostly on finding and fixing faults in deep learning programs and LLM‑based agents, plus a few earlier papers on code generation and distributed systems.</p>
+    <div class="pub-search">
+      <input type="text" id="pub-filter" placeholder="Filter by title, author, or venue" aria-label="Filter publications">
+      <span class="pub-count" id="pub-count" aria-live="polite"></span>
+    </div>
+  </header>
 
-1. **[Scalable code generation with large language models: an open-source ensemble and reinforcement learning–based selector](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:7PzlFSSx8tAC)**
-   MA Shehab, S Omari, M Wardat, Y Jararweh
-   *Software Quality Journal*, 34(3), 31, 2026.
+  <div class="pub-log" id="pub-log">
+    {% for group in site.data.publications %}
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">{{ group.year }}</span>
+      </div>
+      <ul class="pub-entries">
+        {% for paper in group.papers %}
+        <li class="pub-entry" data-search="{{ paper.title | downcase }} {{ paper.authors | downcase }} {{ paper.venue | downcase }}">
+          <a class="pub-title" href="{{ paper.link }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+          <p class="pub-authors">{{ paper.authors | replace: 'M Wardat', '<strong>M Wardat</strong>' }}</p>
+          <p class="pub-venue">{{ paper.venue }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
 
-2. **[Bridging the paradigm debate: automating functional and procedural paradigm translation with lightweight open-source LLMs](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:QIV2ME_5wuYC)**
-   S Omari, P Kathet, M Wardat, M Shehab
-   *Cluster Computing*, 29(4), 217, 2026.
+  <p class="pub-empty" id="pub-empty" hidden>Nothing matches “<span id="pub-empty-term"></span>.”</p>
 
-3. **[From Discussion to Execution: Replicating Buggy and Correct Data Science Code](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:L8Ckcad2t8MC)**
-   RS Ayon, M Wardat, S Ahmed
-   *arXiv preprint arXiv:2607.16569*, 2026.
+</div>
 
-4. **[CodeGraphNet: embedding-driven enhanced vulnerability detection with line-level error identification](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:9ZlFYXVOiuMC)**
-   MF Sultan, MSH Shaon, T Karim, M Wardat, A Cuzzocrea, MS Akter
-   *Software Quality Journal*, 34(2), 19, 2026.
+<style>
+.pub-page {
+  --pub-bg: #F6F5F1;
+  --pub-ink: #16181D;
+  --pub-muted: #5F5D56;
+  --pub-line: #DEDCD3;
+  --pub-accent: #2E6F52;
+  --pub-accent-wash: #E4EDE8;
 
-5. **[SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC)**
-   N Islam, MA Raza, M Wardat
-   *International Conference on Evaluation and Assessment in Software Engineering*, 2026.
+  background: var(--pub-bg);
+  color: var(--pub-ink);
+  padding: 3.5rem 1.5rem 5rem;
+  margin: -1px 0 0;
+}
 
-6. **[When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC)**
-   N Islam, RS Ayon, DG Thomas, S Ahmed, M Wardat
-   *arXiv preprint arXiv:2601.15232*, 2026.
+.pub-page * { box-sizing: border-box; }
 
-7. **[AgentInspect: Diagnosing Behavioral Failures in Artificial Intelligence Agents](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:IWHjjKOFINEC)**
-   R Manke, M Wardat, F Khomh, H Rajan
-   2026.
+.pub-masthead {
+  max-width: 44rem;
+  margin: 0 auto 3.5rem;
+}
 
-## 2025
+.pub-masthead h1 {
+  font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.85rem;
+  color: var(--pub-ink);
+}
 
-1. **[Can a Large Language Model Win a Kaggle Competition?](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC)**
-   I Gordyy, E Rendon, N Islam, M Wardat, H Fu
-   *2025 IEEE International Conference on Data Mining Workshops (ICDMW)*, 2699–2708, 2025.
+.pub-intro {
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--pub-muted);
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+}
 
-2. **[Graph neural network for fault localization in sequence-based models](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:qxL8FJ1GzNcC)**
-   MA Raza, M Wardat
-   *Empirical Software Engineering*, 30(5), 119, 2025.
+.pub-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1.5px solid var(--pub-ink);
+  padding-bottom: 0.55rem;
+}
 
-3. **[Leveraging data characteristics for bug localization in deep learning programs](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:KlAtU1dfN6UC)**
-   R Manke, M Wardat, F Khomh, H Rajan
-   *ACM Transactions on Software Engineering and Methodology*, 34(6), 1–29, 2025.
+.pub-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 1rem;
+  color: var(--pub-ink);
+  outline: none;
+  padding: 0.2rem 0;
+}
 
-4. **[DeepTrAnS: Mixer-based Unsupervised Time Series Anomaly Detection for Servers](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:aqlVkmm33-oC)**
-   MA Raza, M Wardat, A Liu
-   *2025 5th Intelligent Cybersecurity Conference (ICSC)*, 91–98, 2025.
+.pub-search input::placeholder { color: #98958A; }
 
-5. **[Mock Deep Testing: Toward Separate Development of Data and Models for Deep Learning](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:M3ejUd6NZC8C)**
-   R Manke, M Wardat, F Khomh, H Rajan
-   *2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)*, 2025.
+.pub-count {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--pub-muted);
+  white-space: nowrap;
+}
 
-## 2024
+.pub-log {
+  max-width: 50rem;
+  margin: 0 auto;
+}
 
-1. **[Ragfix: Enhancing LLM code repair using RAG and Stack Overflow posts](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC)**
-   E Mansur, J Chen, MA Raza, M Wardat
-   *2024 IEEE International Conference on Big Data (BigData)*, 7491–7496, 2024.
+.pub-year-group {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid var(--pub-line);
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+}
 
-2. **[TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC)**
-   AH Ayantayo, J Chen, MA Raza, M Wardat
-   *2024 IEEE International Conference on Big Data (BigData)*, 7448–7453, 2024.
+.pub-year-group:first-child {
+  border-top: none;
+  margin-top: 0;
+}
 
-3. **[Enhanced LLM-based framework for predicting null pointer dereference in source code](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:4TOpqqG69KYC)**
-   MF Sultan, T Karim, MSH Shaon, M Wardat, MS Akter
-   *arXiv preprint arXiv:2412.00216*, 2024.
+.pub-year-rail {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
 
-4. **[Evaluating large language models for code generation: Assessing accuracy, quality, and performance](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:_kc_bZDykSQC)**
-   MA Shehab, M Wardat, S Omari, Y Jararweh
-   *2024 2nd International Conference on Foundation and Large Language Models*, 2024.
+.pub-year-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--pub-accent);
+}
 
-5. **[A Combined Feature Embedding Tools for Multi-Class Software Defect and Identification](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:8k81kl-MbHgC)**
-   MF Sultan, T Karim, MSH Shaon, M Wardat, MS Akter
-   *arXiv preprint arXiv:2411.17621*, 2024.
+.pub-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
-6. **[Investigating large language models capabilities for automatic code repair in Python](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Se3iqnhoufwC)**
-   S Omari, K Basnet, M Wardat
-   *Cluster Computing*, 27(8), 10717–10731, 2024.
+.pub-entry {
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--pub-line);
+  margin-bottom: 1.5rem;
+}
 
-7. **[muPRL: A Mutation Testing Pipeline for Deep Reinforcement Learning based on Real Faults](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:hqOjcs7Dif8C)**
-   DG Thomas, M Biagiola, N Humbatova, M Wardat, G Jahangirova, et al.
-   *2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)*, 2024.
+.pub-entry:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
 
-8. **[DeepCNN: A dual approach to fault localization and repair in convolutional neural networks](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:5nxA0vEk-isC)**
-   M Wardat, A Al-Alaj
-   *IEEE Access*, 12, 50321–50334, 2024.
+.pub-title {
+  display: block;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--pub-ink);
+  text-decoration: none;
+  margin-bottom: 0.4rem;
+}
 
-## 2023
+.pub-title:hover,
+.pub-title:focus-visible {
+  color: var(--pub-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--pub-accent-wash);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
 
-1. **[An effective data-driven approach for localizing deep learning faults](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ufrVoPGSRksC)**
-   M Wardat, BD Cruz, W Le, H Rajan
-   *arXiv preprint arXiv:2307.08947*, 2023.
+.pub-title:focus-visible {
+  outline: 2px solid var(--pub-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-2. **[Characterizing bugs in Python and R data analytics programs](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:WF5omc3nYNoC)**
-   S Ahmed, M Wardat, H Bagheri, BD Cruz, H Rajan
-   *arXiv preprint arXiv:2306.08632*, 2023.
+.pub-authors {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.9rem;
+  color: var(--pub-ink);
+  margin: 0 0 0.15rem;
+}
 
-## 2021
+.pub-authors strong { font-weight: 600; }
 
-1. **[DeepDiagnosis: Automatically Diagnosing Faults and Recommending Actionable Fixes in Deep Learning Programs](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Tyk-4Ss8FVUC)**
-   M Wardat, BD Cruz, W Le, H Rajan
-   *2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE)*, 2021.
+.pub-venue {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--pub-muted);
+  margin: 0;
+}
 
-2. **[The Art and Practice of Data Science Pipelines: A Comprehensive Study of Data Science Pipelines In Theory, In-The-Small, and In-The-Large](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:zYLM7Y9cAGgC)**
-   S Biswas, M Wardat, H Rajan
-   *2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE)*, 2021.
+.pub-empty {
+  max-width: 50rem;
+  margin: 2rem auto 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--pub-muted);
+}
 
-3. **[DeepLocalize: Fault Localization for Deep Neural Networks](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:IjCSPb-OGe4C)**
-   M Wardat, W Le, H Rajan
-   *2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE)*, 2021.
+@media (max-width: 640px) {
+  .pub-year-group {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .pub-year-rail {
+    position: static;
+  }
+}
 
-## 2018
+@media (prefers-reduced-motion: reduce) {
+  .pub-page * { transition: none !important; }
+}
+</style>
 
-1. **[Cloud data centers revenue maximization using server consolidation: Modeling and evaluation](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:qjMakFHDy7sC)**
-   M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah
-   *IEEE INFOCOM 2018 – IEEE Conference on Computer Communications Workshops*, 2018.
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 
-## 2016
+<script>
+(function () {
+  var input = document.getElementById('pub-filter');
+  var groups = document.querySelectorAll('.pub-year-group');
+  var countEl = document.getElementById('pub-count');
+  var emptyEl = document.getElementById('pub-empty');
+  var emptyTerm = document.getElementById('pub-empty-term');
+  var totalEntries = document.querySelectorAll('.pub-entry').length;
 
-1. **[Sentiment analysis for Arabizi text](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:2osOgNQ5qMEC)**
-   RM Duwairi, M Alfaqeh, M Wardat, A Alrabadi
-   *2016 7th International Conference on Information and Communication Systems*, 2016.
+  function updateCount(visible) {
+    countEl.textContent = visible === totalEntries
+      ? totalEntries + ' papers'
+      : visible + ' of ' + totalEntries;
+  }
 
-## 2015
+  updateCount(totalEntries);
 
-1. **[Optimizing expansion strategies for ultrascale cloud computing data centers](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:9yKSN-GCB0IC)**
-   M Al-Ayyoub, M Wardat, Y Jararweh, AA Khreishah
-   *Simulation Modelling Practice and Theory*, 58, 15–29, 2015.
+  input.addEventListener('input', function () {
+    var term = input.value.trim().toLowerCase();
+    var visible = 0;
 
-## 2014
+    groups.forEach(function (group) {
+      var groupHasMatch = false;
+      group.querySelectorAll('.pub-entry').forEach(function (entry) {
+        var match = entry.getAttribute('data-search').indexOf(term) !== -1;
+        entry.hidden = !match;
+        if (match) { groupHasMatch = true; visible++; }
+      });
+      group.hidden = !groupHasMatch;
+    });
 
-1. **[Topical search engine for Internet of Things](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:u-x6o8ySG0sC)**
-   M Faqeeh, M Al-Ayyoub, M Wardat, I Hmeidi, Y Jararweh
-   *2014 IEEE/ACS 11th International Conference on Computer Systems and Applications*, 2014.
-
-2. **[To build or not to build? Addressing the expansion strategies of cloud providers](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:u5HHmVD_uO8C)**
-   M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah
-   *2014 International Conference on Future Internet of Things and Cloud*, 477–482, 2014.
+    updateCount(visible);
+    emptyEl.hidden = visible !== 0;
+    if (visible === 0) emptyTerm.textContent = input.value.trim();
+  });
+})();
+</script>

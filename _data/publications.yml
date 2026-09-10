@@ -1,0 +1,149 @@
+# Lab publications, grouped by year (newest first).
+# Edit this file to add/update papers — publication.md renders it automatically.
+
+- year: 2026
+  papers:
+    - title: "Scalable code generation with large language models: an open-source ensemble and reinforcement learning–based selector"
+      authors: "MA Shehab, S Omari, M Wardat, Y Jararweh"
+      venue: "Software Quality Journal, 34(3), 31, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:7PzlFSSx8tAC"
+    - title: "Bridging the paradigm debate: automating functional and procedural paradigm translation with lightweight open-source LLMs"
+      authors: "S Omari, P Kathet, M Wardat, M Shehab"
+      venue: "Cluster Computing, 29(4), 217, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:QIV2ME_5wuYC"
+    - title: "From Discussion to Execution: Replicating Buggy and Correct Data Science Code"
+      authors: "RS Ayon, M Wardat, S Ahmed"
+      venue: "arXiv preprint arXiv:2607.16569, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:L8Ckcad2t8MC"
+    - title: "CodeGraphNet: embedding-driven enhanced vulnerability detection with line-level error identification"
+      authors: "MF Sultan, MSH Shaon, T Karim, M Wardat, A Cuzzocrea, MS Akter"
+      venue: "Software Quality Journal, 34(2), 19, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:9ZlFYXVOiuMC"
+    - title: "SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents"
+      authors: "N Islam, MA Raza, M Wardat"
+      venue: "International Conference on Evaluation and Assessment in Software Engineering, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC"
+    - title: "When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling"
+      authors: "N Islam, RS Ayon, DG Thomas, S Ahmed, M Wardat"
+      venue: "arXiv preprint arXiv:2601.15232, 2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC"
+    - title: "AgentInspect: Diagnosing Behavioral Failures in Artificial Intelligence Agents"
+      authors: "R Manke, M Wardat, F Khomh, H Rajan"
+      venue: "2026"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:IWHjjKOFINEC"
+
+- year: 2025
+  papers:
+    - title: "Can a Large Language Model Win a Kaggle Competition?"
+      authors: "I Gordyy, E Rendon, N Islam, M Wardat, H Fu"
+      venue: "2025 IEEE International Conference on Data Mining Workshops (ICDMW), 2699–2708, 2025"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC"
+    - title: "Graph neural network for fault localization in sequence-based models"
+      authors: "MA Raza, M Wardat"
+      venue: "Empirical Software Engineering, 30(5), 119, 2025"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:qxL8FJ1GzNcC"
+    - title: "Leveraging data characteristics for bug localization in deep learning programs"
+      authors: "R Manke, M Wardat, F Khomh, H Rajan"
+      venue: "ACM Transactions on Software Engineering and Methodology, 34(6), 1–29, 2025"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:KlAtU1dfN6UC"
+    - title: "DeepTrAnS: Mixer-based Unsupervised Time Series Anomaly Detection for Servers"
+      authors: "MA Raza, M Wardat, A Liu"
+      venue: "2025 5th Intelligent Cybersecurity Conference (ICSC), 91–98, 2025"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:aqlVkmm33-oC"
+    - title: "Mock Deep Testing: Toward Separate Development of Data and Models for Deep Learning"
+      authors: "R Manke, M Wardat, F Khomh, H Rajan"
+      venue: "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE), 2025"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:M3ejUd6NZC8C"
+
+- year: 2024
+  papers:
+    - title: "Ragfix: Enhancing LLM code repair using RAG and Stack Overflow posts"
+      authors: "E Mansur, J Chen, MA Raza, M Wardat"
+      venue: "2024 IEEE International Conference on Big Data (BigData), 7491–7496, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC"
+    - title: "TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks"
+      authors: "AH Ayantayo, J Chen, MA Raza, M Wardat"
+      venue: "2024 IEEE International Conference on Big Data (BigData), 7448–7453, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC"
+    - title: "Enhanced LLM-based framework for predicting null pointer dereference in source code"
+      authors: "MF Sultan, T Karim, MSH Shaon, M Wardat, MS Akter"
+      venue: "arXiv preprint arXiv:2412.00216, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:4TOpqqG69KYC"
+    - title: "Evaluating large language models for code generation: Assessing accuracy, quality, and performance"
+      authors: "MA Shehab, M Wardat, S Omari, Y Jararweh"
+      venue: "2024 2nd International Conference on Foundation and Large Language Models, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:_kc_bZDykSQC"
+    - title: "A Combined Feature Embedding Tools for Multi-Class Software Defect and Identification"
+      authors: "MF Sultan, T Karim, MSH Shaon, M Wardat, MS Akter"
+      venue: "arXiv preprint arXiv:2411.17621, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:8k81kl-MbHgC"
+    - title: "Investigating large language models capabilities for automatic code repair in Python"
+      authors: "S Omari, K Basnet, M Wardat"
+      venue: "Cluster Computing, 27(8), 10717–10731, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Se3iqnhoufwC"
+    - title: "muPRL: A Mutation Testing Pipeline for Deep Reinforcement Learning based on Real Faults"
+      authors: "DG Thomas, M Biagiola, N Humbatova, M Wardat, G Jahangirova, et al."
+      venue: "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE), 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:hqOjcs7Dif8C"
+    - title: "DeepCNN: A dual approach to fault localization and repair in convolutional neural networks"
+      authors: "M Wardat, A Al-Alaj"
+      venue: "IEEE Access, 12, 50321–50334, 2024"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:5nxA0vEk-isC"
+
+- year: 2023
+  papers:
+    - title: "An effective data-driven approach for localizing deep learning faults"
+      authors: "M Wardat, BD Cruz, W Le, H Rajan"
+      venue: "arXiv preprint arXiv:2307.08947, 2023"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ufrVoPGSRksC"
+    - title: "Characterizing bugs in Python and R data analytics programs"
+      authors: "S Ahmed, M Wardat, H Bagheri, BD Cruz, H Rajan"
+      venue: "arXiv preprint arXiv:2306.08632, 2023"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:WF5omc3nYNoC"
+
+- year: 2021
+  papers:
+    - title: "DeepDiagnosis: Automatically Diagnosing Faults and Recommending Actionable Fixes in Deep Learning Programs"
+      authors: "M Wardat, BD Cruz, W Le, H Rajan"
+      venue: "2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE), 2021"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Tyk-4Ss8FVUC"
+    - title: "The Art and Practice of Data Science Pipelines: A Comprehensive Study of Data Science Pipelines In Theory, In-The-Small, and In-The-Large"
+      authors: "S Biswas, M Wardat, H Rajan"
+      venue: "2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE), 2021"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:zYLM7Y9cAGgC"
+    - title: "DeepLocalize: Fault Localization for Deep Neural Networks"
+      authors: "M Wardat, W Le, H Rajan"
+      venue: "2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE), 2021"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:IjCSPb-OGe4C"
+
+- year: 2018
+  papers:
+    - title: "Cloud data centers revenue maximization using server consolidation: Modeling and evaluation"
+      authors: "M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah"
+      venue: "IEEE INFOCOM 2018 – IEEE Conference on Computer Communications Workshops, 2018"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:qjMakFHDy7sC"
+
+- year: 2016
+  papers:
+    - title: "Sentiment analysis for Arabizi text"
+      authors: "RM Duwairi, M Alfaqeh, M Wardat, A Alrabadi"
+      venue: "2016 7th International Conference on Information and Communication Systems, 2016"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:2osOgNQ5qMEC"
+
+- year: 2015
+  papers:
+    - title: "Optimizing expansion strategies for ultrascale cloud computing data centers"
+      authors: "M Al-Ayyoub, M Wardat, Y Jararweh, AA Khreishah"
+      venue: "Simulation Modelling Practice and Theory, 58, 15–29, 2015"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:9yKSN-GCB0IC"
+
+- year: 2014
+  papers:
+    - title: "Topical search engine for Internet of Things"
+      authors: "M Faqeeh, M Al-Ayyoub, M Wardat, I Hmeidi, Y Jararweh"
+      venue: "2014 IEEE/ACS 11th International Conference on Computer Systems and Applications, 2014"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:u-x6o8ySG0sC"
+    - title: "To build or not to build? Addressing the expansion strategies of cloud providers"
+      authors: "M Wardat, M Al-Ayyoub, Y Jararweh, AA Khreishah"
+      venue: "2014 International Conference on Future Internet of Things and Cloud, 477–482, 2014"
+      link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:u5HHmVD_uO8C"
