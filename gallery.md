@@ -30,10 +30,24 @@ permalink: /gallery/
     margin: 0 auto;
   }
 
+  .gallery-group {
+    margin-bottom: 45px;
+  }
+
+  .gallery-group-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8ec;
+  }
+
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
+    align-items: start;
   }
 
   .gallery-item {
@@ -52,8 +66,19 @@ permalink: /gallery/
   }
 
   .gallery-image-container {
+    display: block;
+    width: 100%;
     overflow: hidden;
     height: 220px;
+    padding: 0;
+    border: 0;
+    background: #eef2f5;
+    cursor: zoom-in;
+  }
+
+  .gallery-image-container:focus-visible {
+    outline: 3px solid #5d8aa8;
+    outline-offset: -3px;
   }
 
   .gallery-image {
@@ -61,6 +86,8 @@ permalink: /gallery/
     height: 100%;
     object-fit: cover;
     display: block;
+    margin: 0;
+    border-radius: 0;
     transition: transform 0.3s ease;
   }
 
@@ -81,11 +108,69 @@ permalink: /gallery/
     margin-bottom: 6px;
   }
 
+  .gallery-caption a {
+    color: #5d8aa8;
+    font-weight: 600;
+  }
+
   .gallery-caption p {
     margin: 0;
     color: #444;
     font-size: 14px;
     line-height: 1.5;
+  }
+
+  /* Full-size viewer */
+  .gallery-lightbox {
+    max-width: min(1100px, 94vw);
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .gallery-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(94vh - 70px);
+    margin: 0 auto;
+    border-radius: 0;
+  }
+
+  .gallery-lightbox-caption {
+    padding: 12px 50px 14px 18px;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .gallery-lightbox-caption:empty {
+    display: none;
+  }
+
+  .gallery-lightbox-caption a {
+    color: #9cc3dd;
+  }
+
+  .gallery-lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 22px;
+    line-height: 36px;
+    cursor: pointer;
   }
 
   @media (max-width: 850px) {
@@ -130,43 +215,136 @@ permalink: /gallery/
 
   </div>
 
-  <div class="gallery-grid">
+{% comment %}
+  Every image in images/gallery/ is shown. Captions come from _data/memories.yml
+  (matched by path inside images/gallery/, e.g. "ICMLA-26/1.JPG"). Listed photos
+  come first, in file order; the rest follow alphabetically by path.
 
+  Photos are grouped under a heading: the entry's `event` if set, otherwise the
+  subfolder name (e.g. "ICMLA-26" -> "ICMLA 26"), otherwise "More Photos".
+  A new heading starts whenever the group changes, so keep an event's entries together.
+{% endcomment %}
+{% assign gallery_files = "" | split: "" %}
+{% for f in site.static_files %}
+  {% if f.path contains "/images/gallery/" %}
+    {% assign ext = f.extname | downcase %}
+    {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}
+      {% assign gallery_files = gallery_files | push: f %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% assign gallery_files = gallery_files | sort: "path" %}
 
-{% assign memories = site.data.memories | sort: "date" | reverse %}
+{% assign ordered = "" | split: "" %}
+{% assign listed_names = "" | split: "" %}
+{% for m in site.data.memories %}
+  {% assign full_path = "/images/gallery/" | append: m.file %}
+  {% assign hit = gallery_files | where: "path", full_path | first %}
+  {% if hit %}
+    {% assign ordered = ordered | push: hit %}
+    {% assign listed_names = listed_names | push: full_path %}
+  {% endif %}
+{% endfor %}
+{% for f in gallery_files %}
+  {% unless listed_names contains f.path %}
+    {% assign ordered = ordered | push: f %}
+  {% endunless %}
+{% endfor %}
 
-{% for memory in memories %}
+{% assign current_group = "" %}
+{% for f in ordered %}
+  {% assign rel_path = f.path | remove_first: "/images/gallery/" %}
+  {% assign memory = site.data.memories | where: "file", rel_path | first %}
+  {% assign caption_html = memory.caption | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+  {% if memory.alt %}
+    {% assign alt_text = memory.alt %}
+  {% elsif memory.caption %}
+    {% assign alt_text = memory.caption | markdownify | strip_html | strip %}
+  {% else %}
+    {% assign alt_text = f.basename | replace: "-", " " | replace: "_", " " %}
+  {% endif %}
+
+  {% if memory.event %}
+    {% assign group = memory.event %}
+  {% elsif rel_path contains "/" %}
+    {% assign group = rel_path | split: "/" | first | replace: "-", " " | replace: "_", " " %}
+  {% else %}
+    {% assign group = "More Photos" %}
+  {% endif %}
+
+  {% if group != current_group %}
+    {% unless forloop.first %}
+    </div>
+  </section>
+    {% endunless %}
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">{{ group }}</h2>
+    <div class="gallery-grid">
+    {% assign current_group = group %}
+  {% endif %}
 
   <figure class="gallery-item">
 
-    <div class="gallery-image-container">
-
+    <button type="button" class="gallery-image-container" data-full="{{ f.path | relative_url }}" aria-label="View full size: {{ alt_text | escape }}">
       <img
         class="gallery-image"
-        src="{{ memory.image | relative_url }}"
-        alt="{{ memory.caption }}"
+        src="{{ f.path | relative_url }}"
+        alt="{{ alt_text | escape }}"
         loading="lazy"
       >
+    </button>
 
-    </div>
-
+    {% if memory.date or memory.caption %}
     <figcaption class="gallery-caption">
-
+      {% if memory.date %}
       <div class="gallery-date">
         {{ memory.date | date: "%B %-d, %Y" }}
       </div>
-
-      <p>
-        {{ memory.caption }}
-      </p>
-
+      {% endif %}
+      {% if memory.caption %}
+      <p>{{ caption_html }}</p>
+      {% endif %}
     </figcaption>
+    {% endif %}
 
   </figure>
 
+
+  {% if forloop.last %}
+    </div>
+  </section>
+  {% endif %}
+
 {% endfor %}
 
-
-  </div>
-
 </div>
+
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Photo viewer">
+  <button type="button" class="gallery-lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="">
+  <div class="gallery-lightbox-caption"></div>
+</dialog>
+
+<script>
+  (function () {
+    var box = document.getElementById('gallery-lightbox');
+    if (!box || typeof box.showModal !== 'function') return;
+    var img = box.querySelector('img');
+    var cap = box.querySelector('.gallery-lightbox-caption');
+
+    document.querySelectorAll('.gallery-image-container').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var thumb = btn.querySelector('img');
+        var fig = btn.closest('.gallery-item');
+        var text = fig.querySelector('.gallery-caption p');
+        img.src = btn.getAttribute('data-full');
+        img.alt = thumb.alt;
+        cap.innerHTML = text ? text.innerHTML : '';
+        box.showModal();
+      });
+    });
+
+    box.querySelector('.gallery-lightbox-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  })();
+</script>

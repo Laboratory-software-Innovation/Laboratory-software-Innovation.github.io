@@ -1,19 +1,76 @@
-- image: "/images/gallery/lsi_group_photo.jpg"
-  date: "2026-09-01"
-  caption: "Laboratory for Software Innovation research group."
+# Gallery captions
+#
+# Every image in images/gallery/ and its subfolders (.jpg, .jpeg, .png, .webp,
+# .gif) appears on the Gallery page automatically, even if it is not listed here.
+#
+# Large camera photos: keep the full-size original in _originals/ (not published)
+# and put a resized copy (about 2400px on the long side) in images/gallery/.
+#
+# To add a caption, add an entry with the image's path:
+#
+#   - file: my-photo.jpg          # required: path inside images/gallery/
+#                                 #   e.g. "my-photo.jpg" or "ICMLA-26/1.JPG"
+#     caption: "Text shown under the photo. Markdown links work: [OU](https://www.oakland.edu)"
+#     date: 2026-09-01            # optional: shown above the caption (YYYY-MM-DD)
+#     alt: "Description for screen readers"   # optional: defaults to the caption
+#     event: "ICMLA 2026"         # optional: group heading on the Gallery page
+#                                 #   (defaults to the subfolder name)
+#
+# Photos listed here appear first, in this order. Unlisted photos follow,
+# sorted by path. Entries whose file does not exist are skipped.
+# Photos with the same event are shown together under one heading; keep an
+# event's entries next to each other in this file.
 
-- image: "/images/gallery/phd_proposal.jpg"
-  date: "2026-09-01"
-  caption: "Laboratory for Software Innovation members at the PhD proposal presentation."
+# ICMLA 2026 (Oakland University, October 5-7, 2026)
+- file: ICMLA-26/1.JPG
+  event: "ICMLA 2026"
+  date: 2026-10-04
+  caption: "Dr. Mohammad Wardat with the organizing team of ICMLA 2026, the 25th International Conference on Machine Learning and Applications, hosted by Oakland University's School of Engineering and Computer Science, October 5–7, 2026."
+  alt: "Dr. Mohammad Wardat with members of the ICMLA 2026 organizing team in front of the conference banner"
 
-- image: "/images/gallery/research_meeting.jpg"
-  date: "2026-08-15"
-  caption: "Laboratory for Software Innovation research meeting."
+- file: ICMLA-26/2.JPG
+  event: "ICMLA 2026"
+  date: 2026-10-04
+  caption: "Dr. Mohammad Wardat with Dr. Anyi Liu at ICMLA 2026."
+  alt: "Dr. Mohammad Wardat and Dr. Anyi Liu at ICMLA 2026"
 
-- image: "/images/gallery/conference.jpg"
-  date: "2026-07-20"
-  caption: "Laboratory for Software Innovation researchers presenting their work at a conference."
+- file: ICMLA-26/3-Anas.JPG
+  event: "ICMLA 2026"
+  date: 2026-10-06
+  caption: "Ph.D. student Muhammad Anas Raza at the Ph.D. Symposium at ICMLA 2026."
+  alt: "Ph.D. student Muhammad Anas Raza at the ICMLA 2026 Ph.D. Symposium"
 
-- image: "/images/gallery/lab_members.jpg"
-  date: "2026-06-10"
-  caption: "Members of the Laboratory for Software Innovation."
+- file: ICMLA-26/4-Niful.JPG
+  event: "ICMLA 2026"
+  date: 2026-10-06
+  caption: "Ph.D. student Niful Islam at the Ph.D. Symposium at ICMLA 2026."
+  alt: "Ph.D. student Niful Islam at the ICMLA 2026 Ph.D. Symposium"
+
+# ISSRE 2026
+- file: ISSRE-2026/ISSRE-2026-Dr-Wardat.jpg
+  event: "ISSRE 2026"
+  caption: "Dr. Mohammad Wardat receiving the Distinguished Paper Award at ISSRE 2026, the 37th IEEE International Symposium on Software Reliability Engineering, for our paper [*“When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC)."
+  alt: "Dr. Mohammad Wardat holding the ISSRE 2026 Distinguished Paper Award certificate for the paper When Agents Fail"
+
+# EASE 2026
+- file: EASE-26/1.jpg
+  event: "EASE 2026"
+  caption: "Dr. Mohammad Wardat presenting our paper [*“SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at EASE 2026, the International Conference on Evaluation and Assessment in Software Engineering."
+  alt: "Dr. Mohammad Wardat presenting the SelfHeal paper to an audience at EASE 2026"
+
+- file: EASE-26/2.jpg
+  event: "EASE 2026"
+  caption: "Dr. Mohammad Wardat presenting [*SelfHeal*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at EASE 2026, co-authored with Ph.D. students Niful Islam and Muhammad Anas Raza."
+  alt: "Dr. Mohammad Wardat beside the SelfHeal title slide listing authors Niful Islam, Muhammad Anas Raza, and Mohammad Wardat"
+
+# The Oakland Engineer feature
+- file: lab-photo.jpg
+  event: "In the Lab"
+  date: 2025-12-19
+  caption: "Dr. Mohammad Wardat with Ph.D. students in the lab. Featured in *The Oakland Engineer*: [“Charting Trustworthy Intelligence”](https://www.oakland.edu/oaklandengineer/research/2026/charting-trustworthy-intelligence/)."
+  alt: "Dr. Mohammad Wardat working with Ph.D. students in the lab"
+
+- file: lab-photo-1.jpg
+  event: "In the Lab"
+  caption: "Research discussion in the Laboratory for Software Innovation."
+  alt: "Dr. Mohammad Wardat and two Ph.D. students reviewing code on a monitor"
