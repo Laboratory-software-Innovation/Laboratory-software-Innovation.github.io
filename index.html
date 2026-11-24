@@ -10,6 +10,54 @@
     margin: 0 auto;
   }
 
+  /* Featured photo */
+  .lsi-feature {
+    max-width: 90%;
+    margin: 0 auto 30px;
+  }
+
+  .lsi-feature img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .lsi-feature a:hover img {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .lsi-feature figcaption {
+    margin-top: 10px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .lsi-feature figcaption a {
+    color: #5d8aa8;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lsi-feature figcaption i {
+    font-size: 11px;
+  }
+
+  @media (max-width: 650px) {
+    .lsi-feature {
+      max-width: 100%;
+    }
+
+    .lsi-feature figcaption a {
+      white-space: normal;
+    }
+  }
+
   /* Introduction */
   .lsi-intro {
     text-align: justify;
@@ -196,9 +244,20 @@
 
   <header class="masthead text-center">
 
+<figure class="lsi-feature">
+  <a href="https://www.oakland.edu/oaklandengineer/research/2026/charting-trustworthy-intelligence/" target="_blank" rel="noopener">
+    <img src="{{ site.baseurl }}/images/gallery/lab-photo.jpg" alt="Dr. Mohammad Wardat working with Ph.D. students in the lab" width="1440" height="620">
+  </a>
+  <figcaption>
+    Dr. Mohammad Wardat with Ph.D. students in the lab.
+    Featured in <em>The Oakland Engineer</em>:
+    <a href="https://www.oakland.edu/oaklandengineer/research/2026/charting-trustworthy-intelligence/" target="_blank" rel="noopener">“Charting Trustworthy Intelligence” <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </figcaption>
+</figure>
+
 <p class="lsi-intro">
   <strong>
-    The Laboratory for Software Innovation (LSI) at Oakland University,
+    The Laboratory for Software Innovation at Oakland University,
     led by Dr. Mohammad Wardat, advances research in software engineering,
     artificial intelligence, machine learning, cybersecurity, and intelligent
     computing systems. Our mission is to develop innovative technologies that
@@ -210,7 +269,7 @@
 </p>
 
 <p class="lsi-intro">
-  LSI serves as a collaborative research environment where faculty, graduate
+  The Laboratory for Software Innovation serves as a collaborative research environment where faculty, graduate
   students, and undergraduate researchers work together on innovative projects
   in software systems and intelligent technologies. Our research focuses on
   designing reliable, secure, and scalable software solutions while exploring

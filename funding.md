@@ -327,7 +327,7 @@ permalink: /funding/
 
 We gratefully acknowledge the support of our funding
 agencies and research partners. Their support enables
-LSI researchers and students to pursue innovative
+Laboratory for Software Innovation researchers and students to pursue innovative
 research and develop impactful technologies.
 
 

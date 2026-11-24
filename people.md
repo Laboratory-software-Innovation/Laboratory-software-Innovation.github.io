@@ -10,7 +10,7 @@ page_class: people-page
 <h1 class="team-page-title">People</h1>
 
 <p class="team-intro">
-The <b>Laboratory for Software Innovation (LSI)</b> at Oakland University is led by <b>Dr. Mohammad Wardat</b>. Our lab brings together researchers interested in software engineering, artificial intelligence, machine learning, and intelligent software systems.
+The <b>Laboratory for Software Innovation</b> at Oakland University is led by <b>Dr. Mohammad Wardat</b>. Our lab brings together researchers interested in software engineering, artificial intelligence, machine learning, and intelligent software systems.
 </p>
 
 {% for section in site.data.people %}
