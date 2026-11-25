@@ -797,7 +797,7 @@ tbody tr:nth-child(odd) th {
 }
 
 // fix menu bar spacing for mobile
-@media(max-width: 68em){
+@media(max-width: 72em){
   .navbar-inner {
     flex-wrap: wrap;
   }
@@ -872,3 +872,37 @@ tbody tr:nth-child(odd) th {
   background-color: #FFF;
   margin-top: 8px;
 }
+
+// News item type icons (news page and home page "Recent News")
+.news-card--with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  p {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.news-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: #eef3f7;
+  color: #5d8aa8;
+
+  &--paper     { background: #e8f1fa; color: #2f6ea5; }
+  &--award     { background: #fdf3dc; color: #b7860b; }
+  &--member    { background: #e9f6ee; color: #2e8b57; }
+  &--milestone { background: #f1ecfa; color: #6c4bb4; }
+  &--grant     { background: #e6f6f4; color: #1f8a7a; }
+  &--talk      { background: #fdeee6; color: #c8602a; }
+  &--event     { background: #fdeee6; color: #c8602a; }
+}
+

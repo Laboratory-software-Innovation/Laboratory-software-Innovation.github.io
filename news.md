@@ -14,7 +14,7 @@ permalink: /news/
 
   .news-header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
   }
 
   .news-header h1 {
@@ -166,10 +166,6 @@ permalink: /news/
 
   <div class="news-header">
     <h1>News</h1>
-    <p>
-      Latest news, announcements, achievements, and research updates
-      from the Laboratory for Software Innovation.
-    </p>
   </div>
 
   <div class="news-list">
@@ -216,7 +212,8 @@ permalink: /news/
     </div>
 
 
-    <div class="news-card">
+    <div class="news-card news-card--with-icon">
+      {% include news-icon.html item=new %}
       <p>
         {% if new.paper %}<cite class="news-paper">{{ new.paper }}</cite> {% endif %}{{ new.details }}
       </p>

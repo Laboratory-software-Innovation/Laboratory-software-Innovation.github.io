@@ -7,7 +7,6 @@ permalink: /publication/
 
   <header class="pub-masthead">
     <h1>Publications</h1>
-    <p class="pub-intro">A running record of the lab's work — mostly on finding and fixing faults in deep learning programs and LLM‑based agents, plus a few earlier papers on code generation and distributed systems.</p>
     <div class="pub-search">
       <input type="text" id="pub-filter" placeholder="Filter by title, author, or venue" aria-label="Filter publications">
       <span class="pub-count" id="pub-count" aria-live="polite"></span>
@@ -23,7 +22,7 @@ permalink: /publication/
       <ul class="pub-entries">
         {% for paper in group.papers %}
         <li class="pub-entry" data-search="{{ paper.title | downcase }} {{ paper.authors | downcase }} {{ paper.venue | downcase }}">
-          <a class="pub-title" href="{{ paper.link }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+          {% if paper.link %}<a class="pub-title" href="{{ paper.link }}" target="_blank" rel="noopener">{{ paper.title }}</a>{% else %}<span class="pub-title">{{ paper.title }}</span>{% endif %}
           <p class="pub-authors">{{ paper.authors | replace: 'M Wardat', '<strong>M Wardat</strong>' }}</p>
           <p class="pub-venue">{{ paper.venue }}</p>
         </li>
@@ -65,17 +64,8 @@ permalink: /publication/
   font-size: clamp(2.1rem, 4vw, 2.75rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
-  margin: 0 0 0.85rem;
+  margin: 0 0 1.5rem;
   color: var(--pub-ink);
-}
-
-.pub-intro {
-  font-family: "IBM Plex Sans", -apple-system, sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--pub-muted);
-  max-width: 38rem;
-  margin: 0 0 1.75rem;
 }
 
 .pub-search {
@@ -167,8 +157,8 @@ permalink: /publication/
   margin-bottom: 0.4rem;
 }
 
-.pub-title:hover,
-.pub-title:focus-visible {
+a.pub-title:hover,
+a.pub-title:focus-visible {
   color: var(--pub-accent);
   text-decoration: underline;
   text-decoration-color: var(--pub-accent-wash);

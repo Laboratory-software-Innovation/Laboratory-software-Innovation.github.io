@@ -1,20 +1,51 @@
+# News items (newest first is not required; pages sort by date).
+#
+#   - date: 2026-05-30
+#     type: paper        # sets the icon: paper, award, member, milestone, grant, talk, event
+#     paper: "Paper title"   # optional: shown in italics before the details
+#     details: "accepted at ..."
+#
+# If `type` is left out, items with a `paper` get the paper icon and the rest
+# get a general announcement icon.
+
+- date: 2026-10-23
+  type: award
+  paper: "When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling"
+  details: "received the Distinguished Paper Award at the 37th IEEE International Symposium on Software Reliability Engineering (ISSRE 2026) in Limassol, Cyprus."
+
 - date: 2026-09-04
+  type: paper
   paper: "Evaluating Large Language Models for Automated Deep Learning Bug Labeling from Stack Overflow Posts"
   details: "accepted at Empirical Software Engineering (EMSE) journal."
 
 - date: 2026-09-01
+  type: milestone
   details: "Muhammad Anas Raza successfully presented his PhD proposal."
 
 - date: 2026-06-16
+  type: paper
   paper: "When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling"
   details: "accepted at the 37th IEEE International Symposium on Software Reliability Engineering (ISSRE)."
 
+- date: 2026-05-30
+  type: paper
+  paper: "NeuroGenesis: LLM-Driven Architecture Search for Multimodal Learning"
+  details: "accepted at the IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026."
+
+- date: 2026-05-30
+  type: paper
+  paper: "AutoMAS: End-to-End Generation of Functional Multi-Agent Systems"
+  details: "accepted at the IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026."
+
 - date: 2026-03-12
+  type: paper
   paper: "SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents"
   details: "accepted at Evaluation and Assessment in Software Engineering (EASE), 2026."
 
 - date: 2025-01-01
+  type: member
   details: "Niful Islam joined Laboratory for Software Innovation."
 
 - date: 2024-05-05
+  type: member
   details: "Muhammad Anas Raza joined Laboratory for Software Innovation."

@@ -120,57 +120,135 @@ permalink: /gallery/
     line-height: 1.5;
   }
 
-  /* Full-size viewer */
+  /* Full-screen viewer */
   .gallery-lightbox {
-    max-width: min(1100px, 94vw);
-    max-height: 94vh;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 10px;
-    background: #111;
+    background: rgba(10, 12, 16, 0.97);
+    color: #eee;
+    font-family: 'Open Sans', sans-serif;
     overflow: hidden;
   }
 
-  .gallery-lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.8);
+  .gallery-lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
 
-  .gallery-lightbox img {
+  .gallery-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+  }
+
+  .gallery-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #bbb;
+  }
+
+  .gallery-lightbox-counter strong {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .gallery-lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 72px;
+    touch-action: pan-y;
+  }
+
+  .gallery-lightbox-stage img {
     display: block;
     max-width: 100%;
-    max-height: calc(94vh - 70px);
-    margin: 0 auto;
-    border-radius: 0;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 4px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   .gallery-lightbox-caption {
-    padding: 12px 50px 14px 18px;
+    padding: 12px 20px 18px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
     color: #ddd;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
-  }
-
-  .gallery-lightbox-caption:empty {
-    display: none;
   }
 
   .gallery-lightbox-caption a {
     color: #9cc3dd;
   }
 
-  .gallery-lightbox-close {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    width: 36px;
-    height: 36px;
+  .gallery-lightbox button {
     border: 0;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.55);
     color: #fff;
-    font-size: 22px;
-    line-height: 36px;
+    background: rgba(255, 255, 255, 0.12);
     cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .gallery-lightbox button:hover,
+  .gallery-lightbox button:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .gallery-lightbox button:focus-visible {
+    outline: 2px solid #9cc3dd;
+    outline-offset: 2px;
+  }
+
+  .gallery-lightbox-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 40px;
+  }
+
+  .gallery-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 20px;
+  }
+
+  .gallery-lightbox-prev { left: 12px; }
+  .gallery-lightbox-next { right: 12px; }
+
+  @media (max-width: 650px) {
+    .gallery-lightbox-stage {
+      padding: 0 8px;
+    }
+
+    .gallery-lightbox-nav {
+      top: auto;
+      bottom: 10px;
+      transform: none;
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.55);
+    }
   }
 
   @media (max-width: 850px) {
@@ -319,8 +397,15 @@ permalink: /gallery/
 </div>
 
 <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Photo viewer">
-  <button type="button" class="gallery-lightbox-close" aria-label="Close">&times;</button>
-  <img src="" alt="">
+  <div class="gallery-lightbox-bar">
+    <div class="gallery-lightbox-counter" aria-live="polite"></div>
+    <button type="button" class="gallery-lightbox-close" aria-label="Close (Esc)">&times;</button>
+  </div>
+  <div class="gallery-lightbox-stage">
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Previous photo (Left arrow)"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <img src="" alt="">
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Next photo (Right arrow)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
   <div class="gallery-lightbox-caption"></div>
 </dialog>
 
@@ -328,22 +413,100 @@ permalink: /gallery/
   (function () {
     var box = document.getElementById('gallery-lightbox');
     if (!box || typeof box.showModal !== 'function') return;
-    var img = box.querySelector('img');
-    var cap = box.querySelector('.gallery-lightbox-caption');
 
-    document.querySelectorAll('.gallery-image-container').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var thumb = btn.querySelector('img');
-        var fig = btn.closest('.gallery-item');
-        var text = fig.querySelector('.gallery-caption p');
-        img.src = btn.getAttribute('data-full');
-        img.alt = thumb.alt;
-        cap.innerHTML = text ? text.innerHTML : '';
+    var img = box.querySelector('.gallery-lightbox-stage img');
+    var stage = box.querySelector('.gallery-lightbox-stage');
+    var cap = box.querySelector('.gallery-lightbox-caption');
+    var counter = box.querySelector('.gallery-lightbox-counter');
+    var prevBtn = box.querySelector('.gallery-lightbox-prev');
+    var nextBtn = box.querySelector('.gallery-lightbox-next');
+    var opener = null;
+
+    // One slide per photo, in page order.
+    var slides = Array.prototype.map.call(document.querySelectorAll('.gallery-image-container'), function (btn) {
+      var fig = btn.closest('.gallery-item');
+      var text = fig.querySelector('.gallery-caption p');
+      var group = btn.closest('.gallery-group');
+      var title = group ? group.querySelector('.gallery-group-title') : null;
+      return {
+        button: btn,
+        src: btn.getAttribute('data-full'),
+        alt: btn.querySelector('img').alt,
+        caption: text ? text.innerHTML : '',
+        group: title ? title.textContent.trim() : ''
+      };
+    });
+    var current = 0;
+
+    function preload(i) {
+      var s = slides[(i + slides.length) % slides.length];
+      if (s) { var im = new Image(); im.src = s.src; }
+    }
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      var s = slides[current];
+      img.src = s.src;
+      img.alt = s.alt;
+      cap.innerHTML = s.caption;
+      counter.innerHTML = '<strong>' + (current + 1) + ' / ' + slides.length + '</strong>' +
+        (s.group ? s.group.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }) : '');
+      preload(current + 1);
+      preload(current - 1);
+    }
+
+    function next() { show(current + 1); }
+    function prev() { show(current - 1); }
+
+    var single = slides.length < 2;
+    prevBtn.hidden = single;
+    nextBtn.hidden = single;
+
+    slides.forEach(function (s, i) {
+      s.button.addEventListener('click', function () {
+        opener = s.button;
+        show(i);
         box.showModal();
+        nextBtn.focus();
       });
     });
 
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
     box.querySelector('.gallery-lightbox-close').addEventListener('click', function () { box.close(); });
-    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+
+    // Clicking the dark area around the photo closes the viewer.
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === stage) box.close();
+    });
+
+    // Return focus to the photo that was opened.
+    box.addEventListener('close', function () {
+      if (opener) opener.focus();
+    });
+
+    // Keyboard: arrows to move, Home/End for first/last. Esc closes (built into <dialog>).
+    box.addEventListener('keydown', function (e) {
+      if (single) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'Home') { e.preventDefault(); show(0); }
+      else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    });
+
+    // Touch: swipe left/right.
+    var startX = null, startY = null;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null || single) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+      startX = null;
+    });
   })();
 </script>

@@ -36,12 +36,12 @@ nav:
     href:           "/funding"
   - name:           "gallery"
     href:           "/gallery"
-  - name:           "awards"
-    href:           "/awards"
   - name:           "teaching"
     href:           "/teaching"
   - name:           "services"
     href:           "/services"
+  - name:           "contact"
+    href:           "/contact"
   # - name:           "about"
   #   href:           "/about"
   # - name:           "resources"
@@ -90,4 +90,5 @@ exclude:
   - vendor
   - .github
   - README.md
+  - scripts
   - LICENSE

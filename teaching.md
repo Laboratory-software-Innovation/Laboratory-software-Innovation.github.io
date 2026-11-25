@@ -32,8 +32,9 @@ title: Teaching
 
 .teaching-list {
   background: #fff;
-  border-left: 1px solid #c9dfea;
-  border-right: 1px solid #c9dfea;
+  border: 1px solid #c9dfea;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
   padding: 10px 20px;
 }
 
@@ -68,6 +69,17 @@ title: Teaching
   font-weight: 600;
 }
 
+.course-ta {
+  margin-top: 6px;
+  color: #666;
+  font-size: 14px;
+}
+
+.course-ta i {
+  color: #5d8aa8;
+  margin-right: 4px;
+}
+
 .course-semester {
   white-space: normal;
   background: #f0f8ff;
@@ -80,17 +92,6 @@ title: Teaching
   text-align: center;
   line-height: 1.5;
   flex-shrink: 0;
-}
-
-.teaching-footer {
-  background: #f0f8ff;
-  border: 1px solid #c9dfea;
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-  padding: 16px;
-  text-align: center;
-  color: #666;
-  font-size: 14px;
 }
 
 @media (max-width: 600px) {
@@ -120,125 +121,28 @@ title: Teaching
   <div class="teaching-list">
 
 
-<!-- CSI-2300 -->
+{% for course in site.data.teaching %}
 <article class="course-item">
   <div class="course-top">
     <div>
-      <div class="course-code">
-        CSI-2300
+      <div class="course-code">{{ course.code }}</div>
+      <h2 class="course-title">{{ course.title }}</h2>
+      {% if course.ta %}
+      <div class="course-ta">
+        <i class="fas fa-user-graduate" aria-hidden="true"></i>
+        Teaching Assistant: {{ course.ta }}
       </div>
-
-      <h2 class="course-title">
-        Object Oriented Computing I
-      </h2>
+      {% endif %}
     </div>
 
     <div class="course-semester">
-      Fall 2025 &bull; Winter 2026
+      {{ course.semesters | join: " &bull; " }}
     </div>
   </div>
 </article>
-
-<!-- CSI-4370/5370 -->
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">
-        CSI-4370/5370
-      </div>
-
-      <h2 class="course-title">
-        Software Verification and Testing
-      </h2>
-    </div>
-
-    <div class="course-semester">
-      Winter 2024 &bull; Winter 2025 &bull; Winter 2026
-    </div>
-  </div>
-</article>
-
-<!-- CSI-4170/5170 -->
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">
-        CSI-4170/5170
-      </div>
-
-      <h2 class="course-title">
-        Machine Learning
-      </h2>
-    </div>
-
-    <div class="course-semester">
-      Fall 2024 &bull; Fall 2025
-    </div>
-  </div>
-</article>
-
-<!-- CSI-8999 -->
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">
-        CSI-8999
-      </div>
-
-      <h2 class="course-title">
-        Doctoral Dissertation Research
-      </h2>
-    </div>
-
-    <div class="course-semester">
-      Winter 2025 &bull; Fall 2025
-    </div>
-  </div>
-</article>
-
-<!-- CSI-7970 -->
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">
-        CSI-7970
-      </div>
-
-      <h2 class="course-title">
-        Independent Study
-      </h2>
-    </div>
-
-    <div class="course-semester">
-      Fall 2024 &bull; Winter 2025
-    </div>
-  </div>
-</article>
-
-<!-- CSI-1420 -->
-<article class="course-item">
-  <div class="course-top">
-    <div>
-      <div class="course-code">
-        CSI-1420
-      </div>
-
-      <h2 class="course-title">
-        Intro to C Programming &amp; Unix
-      </h2>
-    </div>
-
-    <div class="course-semester">
-      Fall 2023
-    </div>
-  </div>
-</article>
-
+{% endfor %}
 
   </div>
 
-  <div class="teaching-footer">
-    Courses and teaching activities of the Laboratory for Software Innovation
-  </div>
 
 </div>

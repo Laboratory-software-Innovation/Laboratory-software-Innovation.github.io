@@ -71,14 +71,7 @@
     line-height: 1.8;
   }
 
-  .lsi-links {
-    margin-top: 25px;
-    text-align: center;
-  }
 
-  .lsi-links a {
-    margin: 0 12px;
-  }
 
   /* Recent News */
   .recent-news {
@@ -194,12 +187,6 @@
     text-decoration: none;
   }
 
-  /* Footer */
-  .lsi-address {
-    text-align: center;
-    margin: 50px 0 40px;
-    line-height: 1.7;
-  }
 
   /* Mobile */
   @media (max-width: 650px) {
@@ -288,15 +275,6 @@
   </i>
 </p>
 
-<div class="lsi-links">
-  <a href="https://github.com/Laboratory-software-Innovation">
-    <i class="fab fa-github"></i> GitHub
-  </a>
-
-  <a href="mailto:wardat@oakland.edu">
-    <i class="far fa-envelope"></i> Contact Us
-  </a>
-</div>
 
 
 <style>
@@ -470,7 +448,8 @@
         <span class="year">{{ new.date | date: "%Y" }}</span>
       </div>
 
-      <div class="news-card">
+      <div class="news-card news-card--with-icon">
+        {% include news-icon.html item=new %}
         <p>{% if new.paper %}<cite class="news-paper">{{ new.paper }}</cite> {% endif %}{{ new.details }}</p>
       </div>
 
@@ -495,11 +474,6 @@
 
 
 
-<div class="lsi-address">
-  Department of Computer Science and Engineering<br>
-  Oakland University<br>
-  Rochester Hills, Michigan, USA
-</div>
 
   </header>
 

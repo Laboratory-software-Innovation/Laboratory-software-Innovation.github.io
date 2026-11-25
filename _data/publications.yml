@@ -3,6 +3,12 @@
 
 - year: 2026
   papers:
+    - title: "AutoMAS: End-to-End Generation of Functional Multi-Agent Systems"
+      authors: "MA Raza, N Islam, M Wardat"
+      venue: "IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026"
+    - title: "NeuroGenesis: LLM-Driven Architecture Search for Multimodal Learning"
+      authors: "MA Raza, N Islam, M Wardat"
+      venue: "IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026"
     - title: "Scalable code generation with large language models: an open-source ensemble and reinforcement learning–based selector"
       authors: "MA Shehab, S Omari, M Wardat, Y Jararweh"
       venue: "Software Quality Journal, 34(3), 31, 2026"

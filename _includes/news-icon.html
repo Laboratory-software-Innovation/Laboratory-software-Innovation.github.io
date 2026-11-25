@@ -1,0 +1,19 @@
+{% comment %}
+  Icon for a news item. Usage: {% include news-icon.html item=new %}
+  Uses the item's `type`; without one, items with a `paper` count as "paper".
+{% endcomment %}
+{% assign news_type = include.item.type %}
+{% unless news_type %}
+  {% if include.item.paper %}{% assign news_type = "paper" %}{% else %}{% assign news_type = "news" %}{% endif %}
+{% endunless %}
+{% case news_type %}
+  {% when "paper" %}{% assign news_icon = "fa-file-lines" %}{% assign news_label = "Paper" %}
+  {% when "award" %}{% assign news_icon = "fa-trophy" %}{% assign news_label = "Award" %}
+  {% when "member" %}{% assign news_icon = "fa-user-plus" %}{% assign news_label = "New member" %}
+  {% when "milestone" %}{% assign news_icon = "fa-graduation-cap" %}{% assign news_label = "Milestone" %}
+  {% when "grant" %}{% assign news_icon = "fa-hand-holding-dollar" %}{% assign news_label = "Grant" %}
+  {% when "talk" %}{% assign news_icon = "fa-microphone" %}{% assign news_label = "Talk" %}
+  {% when "event" %}{% assign news_icon = "fa-calendar-days" %}{% assign news_label = "Event" %}
+  {% else %}{% assign news_icon = "fa-bullhorn" %}{% assign news_label = "News" %}{% assign news_type = "news" %}
+{% endcase %}
+<span class="news-icon news-icon--{{ news_type }}" title="{{ news_label }}" role="img" aria-label="{{ news_label }}"><i class="fas {{ news_icon }}" aria-hidden="true"></i></span>

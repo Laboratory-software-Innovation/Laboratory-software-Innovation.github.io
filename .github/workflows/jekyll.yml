@@ -3,16 +3,43 @@ name: Deploy Jekyll site to Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Every Monday at 13:00 UTC: look for new papers on OpenAlex and rebuild the site.
+    - cron: "0 13 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  # Looks up new papers on OpenAlex and proposes them in a pull request
+  # (branch "openalex/publications"). Merging that pull request publishes them.
+  # Runs on the weekly schedule and on "Run workflow", not on ordinary pushes.
+  update-publications:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Find new papers on OpenAlex
+        run: python3 scripts/update_publications.py --summary "$RUNNER_TEMP/openalex-summary.md"
+
+      - name: Open pull request with new papers
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: openalex/publications
+          delete-branch: true
+          add-paths: _data/publications.yml
+          commit-message: "Add new publications from OpenAlex"
+          title: "New publications from OpenAlex"
+          body-path: ${{ runner.temp }}/openalex-summary.md
+
   deploy:
     runs-on: ubuntu-latest
     steps:
