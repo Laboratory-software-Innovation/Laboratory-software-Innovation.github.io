@@ -13,7 +13,7 @@ permalink: /gallery/
 
   .gallery-header {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 30px;
   }
 
   .gallery-header h1 {
@@ -207,10 +207,6 @@ permalink: /gallery/
 
 <h1>Gallery</h1>
 
-<p>
-  A collection of memories, milestones, events, and moments
-  from the Laboratory for Software Innovation.
-</p>
 
 
   </div>
@@ -222,6 +218,7 @@ permalink: /gallery/
 
   Photos are grouped under a heading: the entry's `event` if set, otherwise the
   subfolder name (e.g. "ICMLA-26" -> "ICMLA 26"), otherwise "More Photos".
+  Entries with `hide: true` are left off the page.
   A new heading starts whenever the group changes, so keep an event's entries together.
 {% endcomment %}
 {% assign gallery_files = "" | split: "" %}
@@ -241,7 +238,9 @@ permalink: /gallery/
   {% assign full_path = "/images/gallery/" | append: m.file %}
   {% assign hit = gallery_files | where: "path", full_path | first %}
   {% if hit %}
-    {% assign ordered = ordered | push: hit %}
+    {% unless m.hide %}
+      {% assign ordered = ordered | push: hit %}
+    {% endunless %}
     {% assign listed_names = listed_names | push: full_path %}
   {% endif %}
 {% endfor %}
@@ -285,10 +284,10 @@ permalink: /gallery/
 
   <figure class="gallery-item">
 
-    <button type="button" class="gallery-image-container" data-full="{{ f.path | relative_url }}" aria-label="View full size: {{ alt_text | escape }}">
+    <button type="button" class="gallery-image-container" data-full="{{ f.path | relative_url | uri_escape }}" aria-label="View full size: {{ alt_text | escape }}">
       <img
         class="gallery-image"
-        src="{{ f.path | relative_url }}"
+        src="{{ f.path | relative_url | uri_escape }}"
         alt="{{ alt_text | escape }}"
         loading="lazy"
       >

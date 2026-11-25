@@ -235,7 +235,7 @@ permalink: /publication/
 
   function updateCount(visible) {
     countEl.textContent = visible === totalEntries
-      ? totalEntries + ' papers'
+      ? ''
       : visible + ' of ' + totalEntries;
   }
 

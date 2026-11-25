@@ -15,6 +15,7 @@
 #     alt: "Description for screen readers"   # optional: defaults to the caption
 #     event: "ICMLA 2026"         # optional: group heading on the Gallery page
 #                                 #   (defaults to the subfolder name)
+#     hide: true                  # optional: keep the file but leave it off the page
 #
 # Photos listed here appear first, in this order. Unlisted photos follow,
 # sorted by path. Entries whose file does not exist are skipped.
@@ -74,3 +75,42 @@
   event: "In the Lab"
   caption: "Research discussion in the Laboratory for Software Innovation."
   alt: "Dr. Mohammad Wardat and two Ph.D. students reviewing code on a monitor"
+
+# ICDMW 2025
+- file: ICDMW.jpg
+  event: "ICDMW 2025"
+  caption: "Presenting our paper [*“Can a Large Language Model Win a Kaggle Competition?”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC) at the 2025 IEEE International Conference on Data Mining Workshops (ICDMW)."
+  alt: "A presenter at a podium beside a slide titled Can a Large Language Model Win a Kaggle Competition?"
+
+# Same image as ICDMW.jpg; hidden so it is not shown twice
+- file: REU-2025-ICDM.jpg
+  hide: true
+
+# IEEE BigData 2024
+- file: RagFix.jpg
+  event: "IEEE BigData 2024"
+  caption: "Our paper [*“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC) by Elijah Mansur, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the 2024 IEEE International Conference on Big Data (BigData)."
+  alt: "Title slide of the RAGFix paper presentation at IEEE BigData 2024"
+
+- file: TransBug.jpg
+  event: "IEEE BigData 2024"
+  caption: "Our paper [*“TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC) by Abdul Haq Ayantayo, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the 2024 IEEE International Conference on Big Data (BigData)."
+  alt: "Title slide of the TransBug paper presentation at IEEE BigData 2024"
+
+# NAIRR Team
+- file: NAIRR-Team.jpg
+  event: "NAIRR Team"
+  caption: "The NAIRR team at the Oakland University Engineering Center."
+  alt: "Five members of the NAIRR team standing at the Oakland University Engineering Center sign"
+
+# Engineering Day
+- file: Engineering-Day-At-OU.jpg
+  event: "Engineering Day at OU"
+  caption: "Dr. Mohammad Wardat leading a data science session at Engineering Day at Oakland University."
+  alt: "Dr. Mohammad Wardat in a classroom in front of a slide titled What is Data Science"
+
+# Campus
+- file: Oakland University.jpg
+  event: "Oakland University"
+  caption: "Oakland University, Rochester, Michigan."
+  alt: "Oakland University entrance sign surrounded by autumn trees"

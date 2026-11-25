@@ -1,0 +1,67 @@
+# Funded projects shown on the Funding page (funding.md renders this file).
+#
+#   - agency: "National Science Foundation (NSF)"
+#     title: "Project title"
+#     role: "PI"                 # Dr. Wardat's role: PI, Co-PI, or Senior Personnel
+#     pi: "Name"
+#     co_pis: "Name, Name"       # optional
+#     senior_personnel: "Names"  # optional
+#     amount: "$100,000"         # free text, e.g. "750,000 ACCESS credits"
+#     start: 2026-06-01
+#     end: 2029-05-31            # projects ending before the site build date are listed as Completed
+#     link: "https://..."        # optional: award page
+#     description: "..."         # optional
+#
+# Within each section, projects are sorted by start date (newest first).
+
+- agency: "National Science Foundation (NSF)"
+  title: "Collaborative Research: SHF: Small: Fault Localization for Deep Learning"
+  role: "PI"
+  pi: "Mohammad Wardat"
+  amount: "$223,992"
+  start: 2026-06-01
+  end: 2029-05-31
+
+- agency: "National Science Foundation (NSF)"
+  title: "Collaborative Research: EAGER: NAIRR Pilot Expansion: FA1: Advancing AI Research with NAIRR Workshop Series on Cybersecurity, Edge AI, and Autonomous Driving"
+  role: "Co-PI"
+  pi: "Huirong Fu"
+  co_pis: "Darrin Hanna, Lanyu Xu, Mohammad Wardat, and Yao Qiang"
+  amount: "$150,000"
+  start: 2025-08-01
+  end: 2027-07-31
+
+- agency: "National Science Foundation (NSF)"
+  title: "ACCESS Program: Exploring Faults in Reinforcement Learning Programs"
+  role: "PI"
+  pi: "Mohammad Wardat"
+  co_pis: "Deepak-George Thomas (Tulane University)"
+  amount: "750,000 ACCESS credits"
+  start: 2026-03-01
+  end: 2027-03-31
+
+- agency: "OU Faculty Research Fellowship"
+  title: "Can LLMs Fix Their Own Code? The Rise of Self-Healing Agents"
+  role: "PI"
+  pi: "Mohammad Wardat"
+  amount: "$10,000"
+  start: 2026-05-01
+  end: 2026-08-31
+
+- agency: "OU Faculty Research Fellowship"
+  title: "Identifying and Repairing Convolutional Neural Network Faults Using a Transformer Model"
+  role: "PI"
+  pi: "Mohammad Wardat"
+  amount: "$10,000"
+  start: 2024-05-01
+  end: 2024-08-31
+
+- agency: "National Science Foundation (NSF)"
+  title: "REU Site: Undergraduate Computer Research in Cybersecurity and AI (UnCoRe-CyberAI)"
+  role: "Senior Personnel"
+  pi: "Huirong Fu"
+  co_pis: "Mohammad Reza Siadat"
+  senior_personnel: "Lanyu Xu, Darrin M. Hanna, Steve Wilson, and Mohammad Wardat"
+  amount: "$450,292"
+  start: 2024-01-01
+  end: 2026-12-31

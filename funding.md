@@ -14,7 +14,7 @@ permalink: /funding/
 
   .funding-header {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 30px;
   }
 
   .funding-header h1 {
@@ -61,6 +61,86 @@ permalink: /funding/
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
+  }
+
+  .funding-ack {
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e2e8ec;
+    border-radius: 10px;
+    padding: 26px 28px 30px;
+    margin-bottom: 45px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .funding-ack h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  .funding-ack p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 680px;
+    margin: 0 auto 22px;
+  }
+
+  .funding-ack-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px 36px;
+  }
+
+  .funding-ack-logo {
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    width: auto;
+    transition: opacity 0.2s ease;
+  }
+
+  .funding-ack-logos a:hover .funding-ack-logo {
+    opacity: 0.8;
+  }
+
+  .funding-ack-logo--nsf {
+    height: 90px;
+  }
+
+  .funding-ack-logo--nairr {
+    height: 30px;
+    max-width: 100%;
+  }
+
+  .funding-ack-logo--ou {
+    height: 64px;
+  }
+
+  .funding-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .funding-role {
+    white-space: nowrap;
+    background: #5d8aa8;
+    color: #fff;
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .funding-project--completed .funding-status {
+    background: #f5f5f5;
+    border-color: #ddd;
+    color: #888;
   }
 
   .funding-status {
@@ -153,8 +233,8 @@ permalink: /funding/
       gap: 12px;
     }
 
-    .funding-status {
-      align-self: flex-start;
+    .funding-badges {
+      justify-content: flex-start;
     }
   }
 </style>
@@ -166,159 +246,53 @@ permalink: /funding/
 
 <h1>Funding</h1>
 
-<p>
-  The Laboratory for Software Innovation is supported by competitive
-  research funding from federal agencies and other organizations.
-  Our funded projects support research in software engineering,
-  artificial intelligence, cybersecurity, and intelligent computing.
-</p>
-
 
   </div>
 
-  <!-- Project 1 -->
+  <section class="funding-ack" aria-labelledby="funding-ack-title">
+    <h2 id="funding-ack-title">Acknowledgment</h2>
+    <p>
+      We thank the National Science Foundation (NSF), the National Artificial
+      Intelligence Research Resource (NAIRR) Pilot, and Oakland University
+      for sponsoring our research.
+    </p>
+    <div class="funding-ack-logos">
+      <a href="https://www.nsf.gov/" target="_blank" rel="noopener" title="National Science Foundation">
+        <img src="{{ '/images/sponsors/nsf.svg' | relative_url }}" alt="National Science Foundation (NSF) logo" class="funding-ack-logo funding-ack-logo--nsf">
+      </a>
+      <a href="https://nairrpilot.org/" target="_blank" rel="noopener" title="NAIRR Pilot">
+        <img src="{{ '/images/sponsors/nairr-pilot.svg' | relative_url }}" alt="NAIRR Pilot logo" class="funding-ack-logo funding-ack-logo--nairr">
+      </a>
+      <a href="https://www.oakland.edu/" target="_blank" rel="noopener" title="Oakland University">
+        <img src="{{ '/images/sponsors/oakland-university.png' | relative_url }}" alt="Oakland University logo" class="funding-ack-logo funding-ack-logo--ou">
+      </a>
+    </div>
+  </section>
 
-  <article class="funding-project">
+{% assign today = site.time | date: "%Y%m%d" | plus: 0 %}
+{% assign projects = site.data.funding | sort: "start" | reverse %}
+{% assign current_projects = "" | split: "" %}
+{% assign completed_projects = "" | split: "" %}
+{% for project in projects %}
+  {% assign project_end = project.end | date: "%Y%m%d" | plus: 0 %}
+  {% if project_end >= today %}
+    {% assign current_projects = current_projects | push: project %}
+  {% else %}
+    {% assign completed_projects = completed_projects | push: project %}
+  {% endif %}
+{% endfor %}
 
+  {% if current_projects.size > 0 %}
+  {% for project in current_projects %}
+    {% include funding-project.html project=project status="Active" %}
+  {% endfor %}
+  {% endif %}
 
-<div class="funding-top">
-
-  <div class="funding-agency">
-    National Science Foundation (NSF)
-  </div>
-
-  <div class="funding-status">
-    Active
-  </div>
-
-</div>
-
-
-<h2>
-  Project Title Goes Here
-</h2>
-
-
-<div class="funding-description">
-
-  This project investigates innovative approaches to
-  software engineering and artificial intelligence,
-  with the goal of developing reliable, scalable, and
-  intelligent software systems.
-
-</div>
-
-
-<div class="funding-details">
-
-  <div>
-    <span class="funding-detail-label">
-      Principal Investigator
-    </span>
-
-    <span class="funding-detail-value">
-      Dr. Mohammad Wardat
-    </span>
-  </div>
-
-
-  <div>
-    <span class="funding-detail-label">
-      Award Period
-    </span>
-
-    <span class="funding-detail-value">
-      2026 – 2029
-    </span>
-  </div>
-
-
-  <div>
-    <span class="funding-detail-label">
-      Award Amount
-    </span>
-
-    <span class="funding-detail-value funding-amount">
-      $XXX,XXX
-    </span>
-  </div>
-
-</div>
-
-
-  </article>
-
-  <!-- Project 2 -->
-
-  <article class="funding-project">
-
-
-<div class="funding-top">
-
-  <div class="funding-agency">
-    National Science Foundation (NSF)
-  </div>
-
-  <div class="funding-status">
-    Active
-  </div>
-
-</div>
-
-
-<h2>
-  Another Funded Research Project
-</h2>
-
-
-<div class="funding-description">
-
-  Brief description of the research project and its
-  objectives. This section can describe the problem
-  being addressed, the proposed research, and its
-  broader impact.
-
-</div>
-
-
-<div class="funding-details">
-
-  <div>
-    <span class="funding-detail-label">
-      Principal Investigator
-    </span>
-
-    <span class="funding-detail-value">
-      Dr. Mohammad Wardat
-    </span>
-  </div>
-
-
-  <div>
-    <span class="funding-detail-label">
-      Award Period
-    </span>
-
-    <span class="funding-detail-value">
-      2025 – 2028
-    </span>
-  </div>
-
-
-  <div>
-    <span class="funding-detail-label">
-      Award Amount
-    </span>
-
-    <span class="funding-detail-value funding-amount">
-      $XXX,XXX
-    </span>
-  </div>
-
-</div>
-
-
-  </article>
+  {% if completed_projects.size > 0 %}
+  {% for project in completed_projects %}
+    {% include funding-project.html project=project status="Completed" %}
+  {% endfor %}
+  {% endif %}
 
   <div class="funding-footer">
 

@@ -1,0 +1,45 @@
+{% assign p = include.project %}
+<article class="funding-project{% if include.status == 'Completed' %} funding-project--completed{% endif %}">
+
+  <div class="funding-top">
+    <div class="funding-agency">{{ p.agency }}</div>
+  </div>
+
+  <h2>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+
+  {% if p.description %}
+  <div class="funding-description">{{ p.description | markdownify }}</div>
+  {% endif %}
+
+  <div class="funding-details">
+    <div>
+      <span class="funding-detail-label">Principal Investigator</span>
+      <span class="funding-detail-value">{{ p.pi }}</span>
+    </div>
+
+    {% if p.co_pis %}
+    <div>
+      <span class="funding-detail-label">Co-PIs</span>
+      <span class="funding-detail-value">{{ p.co_pis }}</span>
+    </div>
+    {% endif %}
+
+    {% if p.senior_personnel %}
+    <div>
+      <span class="funding-detail-label">Senior Personnel</span>
+      <span class="funding-detail-value">{{ p.senior_personnel }}</span>
+    </div>
+    {% endif %}
+
+    <div>
+      <span class="funding-detail-label">Award Period</span>
+      <span class="funding-detail-value">{{ p.start | date: "%b %Y" }} – {{ p.end | date: "%b %Y" }}</span>
+    </div>
+
+    <div>
+      <span class="funding-detail-label">Award Amount</span>
+      <span class="funding-detail-value funding-amount">{{ p.amount }}</span>
+    </div>
+  </div>
+
+</article>
