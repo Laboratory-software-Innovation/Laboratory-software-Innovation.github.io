@@ -26,26 +26,31 @@
 - file: ICMLA-26/1.JPG
   event: "ICMLA 2026"
   date: 2026-10-04
-  caption: "Dr. Mohammad Wardat with the organizing team of ICMLA 2026, the 25th International Conference on Machine Learning and Applications, hosted by Oakland University's School of Engineering and Computer Science, October 5–7, 2026."
+  caption: "Dr. Mohammad Wardat with the organizing team of [ICMLA 2026](https://www.icmla-conference.org/icmla26/), the 25th International Conference on Machine Learning and Applications, hosted by Oakland University's School of Engineering and Computer Science, October 5–7, 2026."
   alt: "Dr. Mohammad Wardat with members of the ICMLA 2026 organizing team in front of the conference banner"
 
 - file: ICMLA-26/2.JPG
   event: "ICMLA 2026"
   date: 2026-10-04
-  caption: "Dr. Mohammad Wardat with Dr. Anyi Liu at ICMLA 2026."
+  caption: "Dr. Mohammad Wardat with Dr. Anyi Liu at [ICMLA 2026](https://www.icmla-conference.org/icmla26/)."
   alt: "Dr. Mohammad Wardat and Dr. Anyi Liu at ICMLA 2026"
 
 - file: ICMLA-26/3-Anas.JPG
   event: "ICMLA 2026"
   date: 2026-10-06
-  caption: "Ph.D. student Muhammad Anas Raza at the Ph.D. Symposium at ICMLA 2026."
+  caption: "Ph.D. student Muhammad Anas Raza at the Ph.D. Symposium at [ICMLA 2026](https://www.icmla-conference.org/icmla26/)."
   alt: "Ph.D. student Muhammad Anas Raza at the ICMLA 2026 Ph.D. Symposium"
 
 - file: ICMLA-26/4-Niful.JPG
   event: "ICMLA 2026"
   date: 2026-10-06
-  caption: "Ph.D. student Niful Islam at the Ph.D. Symposium at ICMLA 2026."
+  caption: "Ph.D. student Niful Islam at the Ph.D. Symposium at [ICMLA 2026](https://www.icmla-conference.org/icmla26/)."
   alt: "Ph.D. student Niful Islam at the ICMLA 2026 Ph.D. Symposium"
+
+- file: ICMLA-26/niful.jpg
+  event: "ICMLA 2026"
+  caption: "Niful Islam joined [ICMLA 2026](https://www.icmla-conference.org/icmla26/) as a student volunteer."
+  alt: "Student volunteers at the ICMLA 2026 registration desk"
 
 # ISSRE 2026
 - file: ISSRE-2026/ISSRE-2026-Dr-Wardat.jpg
@@ -56,12 +61,12 @@
 # EASE 2026
 - file: EASE-26/1.jpg
   event: "EASE 2026"
-  caption: "Dr. Mohammad Wardat presenting our paper [*“SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at EASE 2026, the International Conference on Evaluation and Assessment in Software Engineering."
+  caption: "Dr. Mohammad Wardat presenting our paper [*“SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at [EASE 2026](https://conf.researchr.org/home/ease-2026), the International Conference on Evaluation and Assessment in Software Engineering."
   alt: "Dr. Mohammad Wardat presenting the SelfHeal paper to an audience at EASE 2026"
 
 - file: EASE-26/2.jpg
   event: "EASE 2026"
-  caption: "Dr. Mohammad Wardat presenting [*SelfHeal*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at EASE 2026, co-authored with Ph.D. students Niful Islam and Muhammad Anas Raza."
+  caption: "Dr. Mohammad Wardat presenting [*SelfHeal*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:dhFuZR0502QC) at [EASE 2026](https://conf.researchr.org/home/ease-2026), co-authored with Ph.D. students Niful Islam and Muhammad Anas Raza."
   alt: "Dr. Mohammad Wardat beside the SelfHeal title slide listing authors Niful Islam, Muhammad Anas Raza, and Mohammad Wardat"
 
 # The Oakland Engineer feature
@@ -89,18 +94,18 @@
 # IEEE BigData 2024
 - file: RagFix.jpg
   event: "IEEE BigData 2024"
-  caption: "Our paper [*“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC) by Elijah Mansur, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the 2024 IEEE International Conference on Big Data (BigData)."
+  caption: "Our paper [*“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC) by Elijah Mansur, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the [2024 IEEE International Conference on Big Data (BigData)](https://www3.cs.stonybrook.edu/~ieeebigdata2024/)."
   alt: "Title slide of the RAGFix paper presentation at IEEE BigData 2024"
 
 - file: TransBug.jpg
   event: "IEEE BigData 2024"
-  caption: "Our paper [*“TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC) by Abdul Haq Ayantayo, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the 2024 IEEE International Conference on Big Data (BigData)."
+  caption: "Our paper [*“TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC) by Abdul Haq Ayantayo, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the [2024 IEEE International Conference on Big Data (BigData)](https://www3.cs.stonybrook.edu/~ieeebigdata2024/)."
   alt: "Title slide of the TransBug paper presentation at IEEE BigData 2024"
 
 # NAIRR Team
 - file: NAIRR-Team.jpg
   event: "NAIRR Team"
-  caption: "The NAIRR team at the Oakland University Engineering Center."
+  caption: "The [NAIRR team](https://www.oakland.edu/thisisou/secs/2026/NAIRR) at the Oakland University Engineering Center."
   alt: "Five members of the NAIRR team standing at the Oakland University Engineering Center sign"
 
 # Engineering Day
