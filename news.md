@@ -90,7 +90,6 @@ permalink: /news/
   }
 
   .news-paper {
-    font-family: Georgia, "Times New Roman", Times, serif;
     font-style: italic;
     font-weight: 600;
     color: #1f3a4d;

@@ -25,11 +25,18 @@ html {
   }
 }
 
+// One font for the whole site. Bootstrap sets its own font on body and
+// form controls, so set it here too.
 body {
+  font-family: "Open Sans", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: #515151;
   background-color: #fff;
   -webkit-text-size-adjust: 100%;
       -ms-text-size-adjust: 100%;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
 }
 
 .MathJax_Display{
@@ -906,3 +913,324 @@ tbody tr:nth-child(odd) th {
   &--event     { background: #fdeee6; color: #c8602a; }
 }
 
+
+// ---------------------------------------------------------------------------
+// Theme toggle (navbar)
+// ---------------------------------------------------------------------------
+.navbar-inner {
+  position: relative;
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 0.5rem;
+  padding: 0;
+  border: 1px solid #e2e8ec;
+  border-radius: 50%;
+  background: transparent;
+  color: #666;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #e67e22;
+    border-color: #e67e22;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e67e22;
+    outline-offset: 2px;
+  }
+
+  .theme-toggle-light { display: none; }
+}
+
+html[data-theme="dark"] .theme-toggle {
+  .theme-toggle-dark  { display: none; }
+  .theme-toggle-light { display: inline; }
+}
+
+@media (max-width: 72em) {
+  // Keep the toggle visible beside the menu button on small screens
+  .theme-toggle {
+    position: absolute;
+    top: 9px;
+    right: 64px;
+    margin: 0;
+  }
+
+  .navbar-brand .navbar-brand-text {
+    padding-right: 90px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Dark mode
+// Applied when <html data-theme="dark"> (set from the toggle or the system
+// setting by the script in _layouts/default.html).
+// Page-specific colors live in each page's <style> block; they are
+// overridden here so all dark colors stay in one place.
+// ---------------------------------------------------------------------------
+$dk-bg:        #12161c;   // page background
+$dk-surface:   #1a2028;   // cards, panels
+$dk-surface-2: #212934;   // tinted panels (light mode #f0f8ff)
+$dk-border:    #2e3845;
+$dk-line:      #262f3a;   // faint dividers
+$dk-text:      #c5ced8;
+$dk-strong:    #e8edf2;
+$dk-muted:     #8d99a6;
+$dk-accent:    #84b4d8;   // light-mode #5d8aa8
+$dk-link:      #6cb3f0;
+
+// Base elements use :where() so they carry no extra weight: a page's own
+// class-based colors (e.g. publication titles) still win over these.
+:where(html[data-theme="dark"]) {
+  color-scheme: dark;
+
+  body {
+    color: $dk-text;
+    background-color: $dk-bg;
+  }
+
+  a { color: $dk-link; }
+
+  h1, h2, h3, h4, h5, h6,
+  strong, b {
+    color: $dk-strong;
+  }
+
+  hr { border-color: $dk-line; }
+  abbr { color: $dk-muted; }
+
+  code, pre {
+    color: #f0a0a8;
+    background-color: $dk-surface;
+  }
+
+  table, td, th { border-color: $dk-border; }
+  tbody tr:nth-child(odd) td,
+  tbody tr:nth-child(odd) th { background-color: $dk-surface; }
+}
+
+html[data-theme="dark"] {
+
+  // Slightly dim photos so they don't glare against the dark page
+  .site-main img:not(.funding-ack-logo) {
+    filter: brightness(0.92);
+  }
+
+  // ---- Navbar ----
+  .navbar.navbar-default,
+  .navbar,
+  .navbar-nav > li > a {
+    background-color: $dk-bg;
+  }
+
+  .navbar.navbar-default {
+    border-bottom-color: $dk-line;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .navbar-brand { color: $dk-strong !important; }
+
+  .navbar-default .navbar-nav > li > a { color: #a9b4bf; }
+
+  .navbar-default .navbar-nav > li > a:hover,
+  .navbar-default .navbar-nav > li > a:focus,
+  .navbar-default .navbar-nav > .active > a,
+  .navbar-default .navbar-nav > .active > a:hover,
+  .navbar-default .navbar-nav > .active > a:focus {
+    color: #f0923a;
+    background-color: transparent;
+  }
+
+  .navbar-toggle,
+  .navbar-default .navbar-toggle:hover,
+  .navbar-default .navbar-toggle:focus {
+    background-color: $dk-bg;
+  }
+
+  .navbar-default .navbar-toggle .icon-bar { background-color: #a9b4bf; }
+
+  .navbar-default .navbar-collapse { border-color: $dk-line; }
+
+  .theme-toggle {
+    border-color: $dk-border;
+    color: #f5c451;
+
+    &:hover,
+    &:focus-visible {
+      color: #f0923a;
+      border-color: #f0923a;
+    }
+  }
+
+  @media (max-width: 72em) {
+    .navbar-default .navbar-nav > .active > a,
+    .navbar-default .navbar-nav > .active > a:hover,
+    .navbar-default .navbar-nav > .active > a:focus {
+      background-color: #261d14;
+    }
+  }
+
+  // ---- People ----
+  .people-page {
+    .team-section-title { border-bottom-color: #5a3d22; }
+    .team-avatar { box-shadow: 0 0 0 3px #5a3d22; }
+    .team-avatar:hover { box-shadow: 0 0 0 3px #e67e22; }
+    .team-avatar-fallback { background: $dk-surface-2; color: $dk-muted; }
+  }
+
+  .list-detail { color: $dk-muted; }
+
+  // ---- News icons ----
+  .news-icon               { background: #243240; color: $dk-accent; }
+  .news-icon--paper        { background: #1d3147; color: #7db4e6; }
+  .news-icon--award        { background: #3a3018; color: #e8b84a; }
+  .news-icon--member       { background: #1b3526; color: #6fcf97; }
+  .news-icon--milestone    { background: #2c2440; color: #b59cf0; }
+  .news-icon--grant        { background: #173431; color: #5fcfbf; }
+  .news-icon--talk,
+  .news-icon--event        { background: #3b2618; color: #f0a070; }
+
+  // ---- Home ----
+  .lsi-feature figcaption { color: $dk-muted; }
+  .lsi-feature figcaption a { color: $dk-accent; }
+
+  .recent-news,
+  .recent-news-header,
+  .all-news {
+    background: $dk-surface-2;
+    border-color: $dk-border;
+  }
+
+  .recent-news-header p { color: $dk-muted; }
+
+  .recent-news .news-list {
+    background: $dk-surface;
+    border-color: $dk-border;
+  }
+
+  .recent-news .news-item { border-bottom-color: $dk-line; }
+
+  .all-news a {
+    color: $dk-accent;
+    border-color: $dk-accent;
+
+    &:hover {
+      background: $dk-accent;
+      color: $dk-bg;
+    }
+  }
+
+  // ---- News (page and home) ----
+  .news-header p { color: $dk-muted; }
+  .news-date { color: $dk-accent; }
+  .news-date .year { color: $dk-muted; }
+
+  .news-card {
+    background: $dk-surface;
+    border-color: $dk-border;
+
+    &:hover { border-color: $dk-accent; }
+    p { color: $dk-text; }
+    a { color: $dk-link; }
+  }
+
+  .news-paper { color: $dk-strong; }
+  .news-year h2 { color: $dk-text; }
+  .news-year-line { background: $dk-border; }
+
+  // ---- Publications ----
+  .pub-page {
+    --pub-bg: #181d24;
+    --pub-ink: #e3e8ee;
+    --pub-muted: #97a2ad;
+    --pub-line: #2c3540;
+    --pub-accent: #6fcf9f;
+    --pub-accent-wash: #24423a;
+  }
+
+  .pub-search input::placeholder { color: #6f7a85; }
+
+  // ---- Funding ----
+  .funding-header p { color: $dk-muted; }
+
+  .funding-project,
+  .funding-ack {
+    background: $dk-surface;
+    border-color: $dk-border;
+  }
+
+  .funding-project:hover { border-color: $dk-accent; }
+  .funding-agency { color: $dk-accent; }
+  .funding-ack p,
+  .funding-description { color: $dk-text; }
+  .funding-details { border-top-color: $dk-line; }
+  .funding-detail-label { color: $dk-muted; }
+  .funding-detail-value { color: $dk-strong; }
+
+  .funding-status {
+    background: $dk-surface-2;
+    border-color: $dk-border;
+    color: $dk-accent;
+  }
+
+  .funding-footer {
+    background: $dk-surface-2;
+    border-color: $dk-border;
+    color: $dk-text;
+  }
+
+  // Sponsor logos are dark-on-white artwork; give them a light backing
+  .funding-ack-logos a {
+    background: #f4f6f8;
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+
+  // ---- Gallery ----
+  .gallery-header p { color: $dk-muted; }
+
+  .gallery-group-title {
+    color: $dk-strong;
+    border-bottom-color: $dk-border;
+  }
+
+  .gallery-item {
+    background: $dk-surface;
+    border-color: $dk-border;
+  }
+
+  .gallery-image-container { background: $dk-surface-2; }
+  .gallery-date,
+  .gallery-caption a { color: $dk-accent; }
+  .gallery-caption p { color: $dk-text; }
+
+  // ---- Contact ----
+  .contact-page h1 { border-bottom-color: $dk-border; }
+
+  .contact-map {
+    border-color: $dk-border;
+    background: $dk-surface;
+  }
+
+  .contact-address { color: $dk-text; }
+  .contact-address strong { color: $dk-strong; }
+  .contact-list i { color: $dk-accent; }
+  .contact-label { color: $dk-muted; }
+  .contact-links { border-top-color: $dk-line; }
+
+  .contact-join {
+    background: $dk-surface-2;
+    border-color: $dk-border;
+    color: $dk-text;
+  }
+}

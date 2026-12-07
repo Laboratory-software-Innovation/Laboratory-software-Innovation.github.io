@@ -58,7 +58,6 @@ permalink: /publication/
 }
 
 .pub-masthead h1 {
-  font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   font-weight: 600;
   font-size: clamp(2.1rem, 4vw, 2.75rem);
   line-height: 1.1;
@@ -79,7 +78,6 @@ permalink: /publication/
   flex: 1;
   border: none;
   background: transparent;
-  font-family: "IBM Plex Sans", sans-serif;
   font-size: 1rem;
   color: var(--pub-ink);
   outline: none;
@@ -89,7 +87,6 @@ permalink: /publication/
 .pub-search input::placeholder { color: #98958A; }
 
 .pub-count {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.8rem;
   color: var(--pub-muted);
   white-space: nowrap;
@@ -120,9 +117,8 @@ permalink: /publication/
 }
 
 .pub-year-num {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--pub-accent);
 }
 
@@ -146,10 +142,9 @@ permalink: /publication/
 
 .pub-title {
   display: block;
-  font-family: "Source Serif 4", Georgia, serif;
   font-size: 1.15rem;
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--pub-ink);
   text-decoration: none;
   margin-bottom: 0.4rem;
@@ -171,7 +166,6 @@ a.pub-title:focus-visible {
 }
 
 .pub-authors {
-  font-family: "IBM Plex Sans", sans-serif;
   font-size: 0.9rem;
   color: var(--pub-ink);
   margin: 0 0 0.15rem;
@@ -180,7 +174,6 @@ a.pub-title:focus-visible {
 .pub-authors strong { font-weight: 600; }
 
 .pub-venue {
-  font-family: "IBM Plex Sans", sans-serif;
   font-size: 0.85rem;
   font-style: italic;
   color: var(--pub-muted);
@@ -189,7 +182,6 @@ a.pub-title:focus-visible {
 
 .pub-empty {
   margin: 2rem auto 0;
-  font-family: "IBM Plex Sans", sans-serif;
   color: var(--pub-muted);
 }
 
@@ -208,8 +200,6 @@ a.pub-title:focus-visible {
 }
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 
 <script>
 (function () {

@@ -31,5 +31,42 @@
         {% endfor %}
       </ul>
     </div>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <i class="fas fa-moon theme-toggle-dark" aria-hidden="true"></i>
+      <i class="fas fa-sun theme-toggle-light" aria-hidden="true"></i>
+    </button>
   </div>
 </nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function label() {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var text = 'Switch to ' + next + ' mode';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
+  }
+
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+
+  // Follow the system setting until the visitor picks a theme.
+  if (media && media.addEventListener) {
+    media.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+    });
+  }
+
+  label();
+})();
+</script>
