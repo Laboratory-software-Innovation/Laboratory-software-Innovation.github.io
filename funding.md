@@ -7,7 +7,6 @@ permalink: /funding/
 
 <style>
   .funding-page {
-    max-width: 1000px;
     margin: 0 auto;
     padding: 20px 15px 60px;
   }

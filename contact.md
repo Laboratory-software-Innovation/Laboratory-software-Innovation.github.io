@@ -7,7 +7,6 @@ permalink: /contact/
 <style>
   .contact-page {
     font-family: 'Open Sans', sans-serif;
-    max-width: 1050px;
     margin: 0 auto;
     padding: 20px 15px 60px;
   }

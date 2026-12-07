@@ -284,7 +284,8 @@ tbody tr:nth-child(odd) th {
 }
 
 .container {
-  max-width: 40rem;
+  width: auto;
+  max-width: 1180px;
 //  padding: 2rem 1.5rem;
   margin-left:  auto;
   margin-right: auto;
@@ -498,7 +499,6 @@ tbody tr:nth-child(odd) th {
 }
 
 .people-page {
-  max-width: 52rem;
 
   a {
     color: #e67e22;

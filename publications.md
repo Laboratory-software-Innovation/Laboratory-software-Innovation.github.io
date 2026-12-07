@@ -47,14 +47,13 @@ permalink: /publication/
 
   background: var(--pub-bg);
   color: var(--pub-ink);
-  padding: 3.5rem 1.5rem 5rem;
+  padding: 3.5rem 2rem 5rem;
   margin: -1px 0 0;
 }
 
 .pub-page * { box-sizing: border-box; }
 
 .pub-masthead {
-  max-width: 44rem;
   margin: 0 auto 3.5rem;
 }
 
@@ -97,7 +96,6 @@ permalink: /publication/
 }
 
 .pub-log {
-  max-width: 50rem;
   margin: 0 auto;
 }
 
@@ -190,7 +188,6 @@ a.pub-title:focus-visible {
 }
 
 .pub-empty {
-  max-width: 50rem;
   margin: 2rem auto 0;
   font-family: "IBM Plex Sans", sans-serif;
   color: var(--pub-muted);

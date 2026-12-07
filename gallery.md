@@ -6,7 +6,6 @@ permalink: /gallery/
 
 <style>
   .gallery-page {
-    max-width: 1050px;
     margin: 0 auto;
     padding: 20px 15px 60px;
   }
