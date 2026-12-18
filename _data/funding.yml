@@ -6,6 +6,8 @@
 #     pi: "Name"
 #     co_pis: "Name, Name"       # optional
 #     senior_personnel: "Names"  # optional
+#     collaborative_pis: "Name (Institution PI)"  # optional: PIs at partner institutions
+#     total_amount: "$600,000"   # optional: full award across all institutions
 #     amount: "$100,000"         # free text, e.g. "750,000 ACCESS credits"
 #     start: 2026-06-01
 #     end: 2029-05-31            # projects ending before the site build date are listed as Completed
@@ -17,8 +19,10 @@
 - agency: "National Science Foundation (NSF)"
   title: "Collaborative Research: SHF: Small: Fault Localization for Deep Learning"
   role: "PI"
-  pi: "Mohammad Wardat"
+  pi: "Mohammad Wardat (Oakland PI)"
+  collaborative_pis: "Hridesh Rajan (Tulane PI)"
   amount: "$223,992"
+  total_amount: "$600,000"
   start: 2026-06-01
   end: 2029-05-31
 

@@ -172,8 +172,8 @@ permalink: /funding/
 
   .funding-details {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 15px 24px;
     border-top: 1px solid #eee;
     padding-top: 18px;
   }
@@ -195,6 +195,22 @@ permalink: /funding/
   .funding-amount {
     font-weight: 600;
   }
+
+  .funding-detail--amount {
+    text-align: right;
+  }
+
+  .funding-amount-total {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .funding-detail-label--stacked {
+    margin-top: 10px;
+  }
+
 
   .funding-footer {
     margin-top: 45px;
@@ -230,6 +246,10 @@ permalink: /funding/
     .funding-details {
       grid-template-columns: 1fr;
       gap: 12px;
+    }
+
+    .funding-detail--amount {
+      text-align: left;
     }
 
     .funding-badges {

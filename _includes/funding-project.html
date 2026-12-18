@@ -11,34 +11,39 @@
   <div class="funding-description">{{ p.description | markdownify }}</div>
   {% endif %}
 
+  <!-- Same four columns on every card: PI | Team | Award Period | Award Amount -->
   <div class="funding-details">
-    <div>
+    <div class="funding-detail funding-detail--pi">
       <span class="funding-detail-label">Principal Investigator</span>
       <span class="funding-detail-value">{{ p.pi }}</span>
     </div>
 
-    {% if p.co_pis %}
-    <div>
-      <span class="funding-detail-label">Co-PIs</span>
+    <div class="funding-detail funding-detail--team">
+      {% if p.collaborative_pis %}
+      <span class="funding-detail-label">Collaborative PI</span>
+      <span class="funding-detail-value">{{ p.collaborative_pis }}</span>
+      {% endif %}
+      {% if p.co_pis %}
+      <span class="funding-detail-label{% if p.collaborative_pis %} funding-detail-label--stacked{% endif %}">Co-PIs</span>
       <span class="funding-detail-value">{{ p.co_pis }}</span>
-    </div>
-    {% endif %}
-
-    {% if p.senior_personnel %}
-    <div>
-      <span class="funding-detail-label">Senior Personnel</span>
+      {% endif %}
+      {% if p.senior_personnel %}
+      <span class="funding-detail-label{% if p.co_pis or p.collaborative_pis %} funding-detail-label--stacked{% endif %}">Senior Personnel</span>
       <span class="funding-detail-value">{{ p.senior_personnel }}</span>
+      {% endif %}
     </div>
-    {% endif %}
 
-    <div>
+    <div class="funding-detail funding-detail--period">
       <span class="funding-detail-label">Award Period</span>
       <span class="funding-detail-value">{{ p.start | date: "%b %Y" }} – {{ p.end | date: "%b %Y" }}</span>
     </div>
 
-    <div>
+    <div class="funding-detail funding-detail--amount">
       <span class="funding-detail-label">Award Amount</span>
       <span class="funding-detail-value funding-amount">{{ p.amount }}</span>
+      {% if p.total_amount %}
+      <span class="funding-amount-total">of {{ p.total_amount }} total</span>
+      {% endif %}
     </div>
   </div>
 

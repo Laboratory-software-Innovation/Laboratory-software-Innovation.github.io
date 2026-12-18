@@ -1,6 +1,12 @@
 # Lab publications, grouped by year (newest first).
 # Edit this file to add/update papers — publication.md renders it automatically.
 
+- year: 2027
+  papers:
+    - title: "Evaluating Large Language Models for Automated Deep Learning Bug Labeling from Stack Overflow Posts"
+      authors: "N Islam, M Wardat, S Ahmed"
+      venue: "Empirical Software Engineering (EMSE), March 2027"
+
 - year: 2026
   papers:
     - title: "AutoMAS: End-to-End Generation of Functional Multi-Agent Systems"

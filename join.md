@@ -8,15 +8,13 @@ permalink: /join/
 
 ## Join the Laboratory for Software Innovation
 
-The <b>Laboratory for Software Innovation</b> at Oakland University's Department of Computer Science and Engineering is seeking a motivated and research-oriented **PhD student** to join the **Computer Science & Informatics PhD Program** beginning in **Winter 2027**.
+The <b>Laboratory for Software Innovation</b> at Oakland University's Department of Computer Science and Engineering is always looking for motivated, research-oriented **PhD students** to join the **Computer Science & Informatics PhD Program**.
 
-### Fully Funded PhD Position – Winter 2027
-
-This position includes full financial support and the opportunity to conduct cutting-edge research in software engineering and artificial intelligence under the supervision of **Dr. Mohammad Wardat**.
+**Actively recruiting highly motivated Ph.D. students to join our lab.**
 
 ### Research Areas
 
-The successful candidate will contribute to research in one or more of the following areas:
+Students will contribute to research in one or more of the following areas:
 
 * Large Language Models (LLMs)
 * LLM-Based Agents and Agentic Systems
@@ -25,20 +23,19 @@ The successful candidate will contribute to research in one or more of the follo
 * Automated Bug Detection
 * Software Engineering and Intelligent Software Systems
 
-### Preferred Qualifications
+### Helpful Background
 
-Applicants should have:
+If you are motivated and eager to learn, we would like to hear from you.
 
 * A Bachelor's or Master's degree in Computer Science or a related field
 * Background in Machine Learning, Software Engineering, LLMs, and/or LLM-Based Agents
 * Strong analytical, reasoning, and problem-solving skills
 * Interest in conducting independent research
 * Excellent programming skills
-* Prior research experience and publications (preferred but not required)
+* Prior research experience or publications
 
 ### What We Offer
 
-* Fully funded PhD position
 * Mentorship from experienced researchers
 * Opportunities to publish in leading conferences and journals
 * Access to advanced computing and research resources
@@ -57,7 +54,7 @@ Interested candidates should email the following materials to **[wardat@oakland.
 
 ### Contact
 
-For questions regarding the position or research opportunities, please contact:
+For questions regarding positions or research opportunities, please contact:
 
 **Dr. Mohammad Wardat**
 Department of Computer Science and Engineering

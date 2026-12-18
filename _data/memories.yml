@@ -55,7 +55,7 @@
 # ISSRE 2026
 - file: ISSRE-2026/ISSRE-2026-Dr-Wardat.jpg
   event: "ISSRE 2026"
-  caption: "Dr. Mohammad Wardat receiving the Distinguished Paper Award at ISSRE 2026, the 37th IEEE International Symposium on Software Reliability Engineering, for our paper [*“When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC)."
+  caption: "Our paper [*“When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC) received the Distinguished Paper Award at ISSRE 2026, the 37th IEEE International Symposium on Software Reliability Engineering."
   alt: "Dr. Mohammad Wardat holding the ISSRE 2026 Distinguished Paper Award certificate for the paper When Agents Fail"
 
 # EASE 2026
@@ -87,6 +87,11 @@
   caption: "Presenting our paper [*“Can a Large Language Model Win a Kaggle Competition?”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC) at the 2025 IEEE International Conference on Data Mining Workshops (ICDMW)."
   alt: "A presenter at a podium beside a slide titled Can a Large Language Model Win a Kaggle Competition?"
 
+- file: MIDSure/Ilya-2025-icdmw.jpg
+  event: "ICDMW 2025"
+  caption: "REU student Ilya Gordyy presenting our paper [*“Can a Large Language Model Win a Kaggle Competition?”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC) at the 2025 IEEE International Conference on Data Mining Workshops (ICDMW), work from the [2025 Oakland University REU program](https://cse-reu.secs.oakland.edu/index.php?year=2025&sec=students)."
+  alt: "Ilya Gordyy at a podium presenting the paper Can a Large Language Model Win a Kaggle Competition? at ICDMW 2025"
+
 # Same image as ICDMW.jpg; hidden so it is not shown twice
 - file: REU-2025-ICDM.jpg
   hide: true
@@ -101,6 +106,12 @@
   event: "IEEE BigData 2024"
   caption: "Our paper [*“TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC) by Abdul Haq Ayantayo, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the [2024 IEEE International Conference on Big Data (BigData)](https://www3.cs.stonybrook.edu/~ieeebigdata2024/)."
   alt: "Title slide of the TransBug paper presentation at IEEE BigData 2024"
+
+# Mid-SURE 2024 (REU)
+- file: MIDSure/anas-abdul.jpg
+  event: "Mid-SURE 2024"
+  caption: "Our team presenting *“Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”* at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE). REU student Abdul Haq Ayantayo with Ph.D. student mentor Muhammad Anas Raza, part of the [2024 Oakland University REU program](https://cse-reu.secs.oakland.edu/index.php?year=2024&sec=students)."
+  alt: "Abdul Haq Ayantayo and Muhammad Anas Raza beside their poster on transformer-assisted bug detection in deep neural networks"
 
 # NAIRR Team
 - file: NAIRR-Team.jpg

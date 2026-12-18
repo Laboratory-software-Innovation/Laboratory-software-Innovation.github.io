@@ -292,7 +292,7 @@ tbody tr:nth-child(odd) th {
 
 .container {
   width: auto;
-  max-width: 1600px;
+  max-width: 1200px;
 //  padding: 2rem 1.5rem;
   margin-left:  auto;
   margin-right: auto;
@@ -702,7 +702,7 @@ tbody tr:nth-child(odd) th {
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
-  max-width: 1600px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 0.75rem;
 }
@@ -1174,7 +1174,8 @@ html[data-theme="dark"] {
   .funding-ack p,
   .funding-description { color: $dk-text; }
   .funding-details { border-top-color: $dk-line; }
-  .funding-detail-label { color: $dk-muted; }
+  .funding-detail-label,
+  .funding-amount-total { color: $dk-muted; }
   .funding-detail-value { color: $dk-strong; }
 
   .funding-status {
