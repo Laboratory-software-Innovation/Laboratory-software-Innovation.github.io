@@ -108,16 +108,27 @@
   alt: "Title slide of the TransBug paper presentation at IEEE BigData 2024"
 
 # Mid-SURE 2024 (REU)
-- file: MIDSure/anas-abdul.jpg
+- file: anas-abdul.jpg
   event: "Mid-SURE 2024"
-  caption: "Our team presenting *“Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”* at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE). REU student Abdul Haq Ayantayo with Ph.D. student mentor Muhammad Anas Raza, part of the [2024 Oakland University REU program](https://cse-reu.secs.oakland.edu/index.php?year=2024&sec=students)."
-  alt: "Abdul Haq Ayantayo and Muhammad Anas Raza beside their poster on transformer-assisted bug detection in deep neural networks"
+  caption: "Our team presenting *“Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”* at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE), part of the [2024 Oakland University REU program](https://cse-reu.secs.oakland.edu/index.php?year=2024&sec=students)."
+  alt: "Two team members beside their poster on transformer-assisted bug detection in deep neural networks"
+
+- file: MIDSure/elijah-johnson.jpg
+  event: "Mid-SURE 2024"
+  caption: "Our team presenting *“Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”* at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE), part of the [2024 Oakland University REU program](https://cse-reu.secs.oakland.edu/index.php?year=2024&sec=students). The work was published as [*“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=04sYwigAAAAJ&pagesize=80&sortby=pubdate&citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC) at IEEE BigData 2024."
+  alt: "Two team members standing beside their poster on enhancing LLM code repair using RAG and Stack Overflow posts"
 
 # NAIRR Team
 - file: NAIRR-Team.jpg
   event: "NAIRR Team"
   caption: "The [NAIRR team](https://www.oakland.edu/thisisou/secs/2026/NAIRR) at the Oakland University Engineering Center."
   alt: "Five members of the NAIRR team standing at the Oakland University Engineering Center sign"
+
+# NAIRR Workshop Series 2026
+- file: NAIRR-2026.png
+  event: "NAIRR Workshop Series 2026"
+  caption: "Ph.D. students Muhammad Anas Raza and Niful Islam, with Dr. Mohammad Wardat, presented [*Lecture 5.3*](https://nairrpilot.org/projects/expansion/fa1-ad)."
+  alt: "Meet the Team slide showing Dr. Mohammad Wardat, Muhammad Anas Raza, and Niful Islam of Oakland University"
 
 # Engineering Day
 - file: Engineering-Day-At-OU.jpg
