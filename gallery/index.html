@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<!--
+
+  _                    _  _                 _         _
+ | |                  | |(_)               | |       | |
+ | | __ ___   _ __  __| | _  _ __    __ _  | |  __ _ | |__
+ | |/ // _ \ | '__|/ _` || || '_ \  / _` | | | / _` || '_ \
+ |   <| (_) || |  | (_| || || | | || (_| | | || (_| || |_) |
+ |_|\_\\___/ |_|   \__,_||_||_| |_| \__, | |_| \__,_||_.__/
+                                     __/ |
+                                    |___/
+
+
+I love those that desire the impossible - Goethe.
+(if you get email from Konrad, you will see this quote)
+
+                boing         boing         boing
+      e-e           . - .         . - .         . - .
+     (\_/)\       '       `.   ,'       `.   ,'       .
+      `-'\ `--.___,         . .           . .          .
+         '\( ,_.-'
+            \\               "             "            a:f
+            ^'
+
+^ This is basically T-Rex jumping
+
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' https:;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' 
+      https://cdn.jsdelivr.net 
+      https://code.jquery.com 
+      https://www.googletagmanager.com 
+      https://www.google-analytics.com 
+      https://platform.twitter.com 
+      https://kordinglab.disqus.com 
+      https://*.disqus.com 
+      https://*.disquscdn.com;
+    style-src 'self' 'unsafe-inline' 
+      https://cdn.jsdelivr.net 
+      https://fonts.googleapis.com 
+      https://cdnjs.cloudflare.com;
+    font-src 'self' data: 
+      https://fonts.gstatic.com 
+      https://cdnjs.cloudflare.com;
+    img-src 'self' data: https: http:;
+    frame-src https://disqus.com https://*.disqus.com https://platform.twitter.com https://www.google.com;
+    connect-src 'self' https:;
+  ">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the saved theme (or the system setting) before the page paints.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <title>Gallery</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,600">
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic&display=swap' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js" integrity="sha256-UnTxHm+zKuDPLfufgEMnKGXDl6fEIjtM+n1Q6lL73ok=" crossorigin="anonymous"></script>
+  <link href="https://Laboratory-Software-Innovation.github.io/css/zoom.css" rel="stylesheet">
+  <script src="https://Laboratory-Software-Innovation.github.io/js/zoom.js"></script>
+  <script src="https://Laboratory-Software-Innovation.github.io/js/transition.js"></script>
+
+  <link rel="stylesheet" href="/style.css?v=1797913642">
+  <!-- favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-72x72-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-114x114-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-144x144-precomposed.png">
+
+  <!-- open graph -->
+
+  
+  
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://Laboratory-Software-Innovation.github.io/gallery/">
+  <meta property="og:title" content="Gallery">
+  <meta property="og:site_name" content="Laboratory for Software Innovation at the Oakland University">
+  <meta property="og:description" content="
+  
+  
+
+
+
+  
+
+
+Gallery
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+  
+    ICMLA 2026
+    
+    
+  
+
+  
+
+    
+      
+    
+
+    
+    
+      
+      
+  ..." />
+  <meta property="og:image" content="https://Laboratory-Software-Innovation.github.io/images/logo/logo_square.png">
+
+</head>
+
+<script>
+/**
+* RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+* LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables
+*/
+/*
+var disqus_config = function () {
+this.page.url = PAGE_URL; // Replace PAGE_URL with your page's canonical URL variable
+this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+};
+*/
+(function() { // DON'T EDIT BELOW THIS LINE
+var d = document, s = d.createElement('script');
+
+s.src = '//kordinglab.disqus.com/embed.js';
+
+s.setAttribute('data-timestamp', +new Date());
+(d.head || d.body).appendChild(s);
+})();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
+
+<body id="page-top">
+
+    <nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid navbar-inner">
+    <div class="navbar-header page-scroll">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand page-scroll" href="/" title="Laboratory for Software Innovation">
+        <img src="/images/logo/logo_icon.png" alt="" class="navbar-logo">
+        <span class="navbar-brand-text"><span>Laboratory for</span><span>Software Innovation</span></span>
+      </a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/">home</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/publication">publications</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/people">people</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/join">join</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/news">news</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/funding">funding</a>
+          </li>
+        
+          
+          
+          
+          <li class="active">
+            <a class="name" href="/gallery">gallery</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/contact">contact</a>
+          </li>
+        
+      </ul>
+    </div>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <i class="fas fa-moon theme-toggle-dark" aria-hidden="true"></i>
+      <i class="fas fa-sun theme-toggle-light" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function label() {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var text = 'Switch to ' + next + ' mode';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
+  }
+
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+
+  // Follow the system setting until the visitor picks a theme.
+  if (media && media.addEventListener) {
+    media.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+    });
+  }
+
+  label();
+})();
+</script>
+
+    <main class="site-main">
+      <div class="container content page ">
+  <!-- <h1 class="page-title">Gallery</h1> -->
+  <style>
+  .gallery-page {
+    margin: 0 auto;
+    padding: 20px 15px 60px;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .gallery-header h1 {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .gallery-header p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .gallery-group {
+    margin-bottom: 45px;
+  }
+
+  .gallery-group-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8ec;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .gallery-item {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e2e8ec;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+  }
+
+  .gallery-image-container {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    height: 220px;
+    padding: 0;
+    border: 0;
+    background: #eef2f5;
+    cursor: zoom-in;
+  }
+
+  .gallery-image-container:focus-visible {
+    outline: 3px solid #5d8aa8;
+    outline-offset: -3px;
+  }
+
+  .gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover .gallery-image {
+    transform: scale(1.04);
+  }
+
+  .gallery-caption {
+    padding: 15px 17px 17px;
+  }
+
+  .gallery-date {
+    color: #5d8aa8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .gallery-caption a {
+    color: #5d8aa8;
+    font-weight: 600;
+  }
+
+  .gallery-caption p {
+    margin: 0;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Full-screen viewer */
+  .gallery-lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 12, 16, 0.97);
+    color: #eee;
+    font-family: 'Open Sans', sans-serif;
+    overflow: hidden;
+  }
+
+  .gallery-lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+  }
+
+  .gallery-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #bbb;
+  }
+
+  .gallery-lightbox-counter strong {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .gallery-lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 72px;
+    touch-action: pan-y;
+  }
+
+  .gallery-lightbox-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 4px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .gallery-lightbox-caption {
+    padding: 12px 20px 18px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .gallery-lightbox-caption a {
+    color: #9cc3dd;
+  }
+
+  .gallery-lightbox button {
+    border: 0;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .gallery-lightbox button:hover,
+  .gallery-lightbox button:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .gallery-lightbox button:focus-visible {
+    outline: 2px solid #9cc3dd;
+    outline-offset: 2px;
+  }
+
+  .gallery-lightbox-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 40px;
+  }
+
+  .gallery-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 20px;
+  }
+
+  .gallery-lightbox-prev { left: 12px; }
+  .gallery-lightbox-next { right: 12px; }
+
+  @media (max-width: 650px) {
+    .gallery-lightbox-stage {
+      padding: 0 8px;
+    }
+
+    .gallery-lightbox-nav {
+      top: auto;
+      bottom: 10px;
+      transform: none;
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  @media (max-width: 850px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 550px) {
+    .gallery-page {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .gallery-header h1 {
+      font-size: 32px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .gallery-image-container {
+      height: 240px;
+    }
+  }
+</style>
+
+<div class="gallery-page">
+
+  <div class="gallery-header">
+
+
+<h1>Gallery</h1>
+
+
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">ICMLA 2026</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ICMLA-26/1.JPG" aria-label="View full size: Dr. Mohammad Wardat with members of the ICMLA 2026 organizing team in front of the conference banner">
+      <img class="gallery-image" src="/images/gallery/ICMLA-26/1.JPG" alt="Dr. Mohammad Wardat with members of the ICMLA 2026 organizing team in front of the conference banner" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      <div class="gallery-date">
+        October 4, 2026
+      </div>
+      
+      
+      <p>Dr. Mohammad Wardat with the organizing team of <a href="https://www.icmla-conference.org/icmla26/">ICMLA 2026</a>, the 25th International Conference on Machine Learning and Applications, hosted by Oakland University’s School of Engineering and Computer Science, October 5–7, 2026.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ICMLA-26/2.JPG" aria-label="View full size: Dr. Mohammad Wardat and Dr. Anyi Liu at ICMLA 2026">
+      <img class="gallery-image" src="/images/gallery/ICMLA-26/2.JPG" alt="Dr. Mohammad Wardat and Dr. Anyi Liu at ICMLA 2026" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      <div class="gallery-date">
+        October 4, 2026
+      </div>
+      
+      
+      <p>Dr. Mohammad Wardat with Dr. Anyi Liu at <a href="https://www.icmla-conference.org/icmla26/">ICMLA 2026</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ICMLA-26/3-Anas.JPG" aria-label="View full size: Ph.D. student Muhammad Anas Raza at the ICMLA 2026 Ph.D. Symposium">
+      <img class="gallery-image" src="/images/gallery/ICMLA-26/3-Anas.JPG" alt="Ph.D. student Muhammad Anas Raza at the ICMLA 2026 Ph.D. Symposium" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      <div class="gallery-date">
+        October 6, 2026
+      </div>
+      
+      
+      <p>Ph.D. student Muhammad Anas Raza at the Ph.D. Symposium at <a href="https://www.icmla-conference.org/icmla26/">ICMLA 2026</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ICMLA-26/4-Niful.JPG" aria-label="View full size: Ph.D. student Niful Islam at the ICMLA 2026 Ph.D. Symposium">
+      <img class="gallery-image" src="/images/gallery/ICMLA-26/4-Niful.JPG" alt="Ph.D. student Niful Islam at the ICMLA 2026 Ph.D. Symposium" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      <div class="gallery-date">
+        October 6, 2026
+      </div>
+      
+      
+      <p>Ph.D. student Niful Islam at the Ph.D. Symposium at <a href="https://www.icmla-conference.org/icmla26/">ICMLA 2026</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ICMLA-26/niful.jpg" aria-label="View full size: Student volunteers at the ICMLA 2026 registration desk">
+      <img class="gallery-image" src="/images/gallery/ICMLA-26/niful.jpg" alt="Student volunteers at the ICMLA 2026 registration desk" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Niful Islam joined <a href="https://www.icmla-conference.org/icmla26/">ICMLA 2026</a> as a student volunteer.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">ISSRE 2026</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/ISSRE-2026/ISSRE-2026-Dr-Wardat.jpg" aria-label="View full size: Dr. Mohammad Wardat holding the ISSRE 2026 Distinguished Paper Award certificate for the paper When Agents Fail">
+      <img class="gallery-image" src="/images/gallery/ISSRE-2026/ISSRE-2026-Dr-Wardat.jpg" alt="Dr. Mohammad Wardat holding the ISSRE 2026 Distinguished Paper Award certificate for the paper When Agents Fail" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Our paper <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC"><em>“When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling”</em></a> received the Distinguished Paper Award at ISSRE 2026, the 37th IEEE International Symposium on Software Reliability Engineering.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">EASE 2026</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/EASE-26/1.jpg" aria-label="View full size: Dr. Mohammad Wardat presenting the SelfHeal paper to an audience at EASE 2026">
+      <img class="gallery-image" src="/images/gallery/EASE-26/1.jpg" alt="Dr. Mohammad Wardat presenting the SelfHeal paper to an audience at EASE 2026" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Dr. Mohammad Wardat presenting our paper <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:dhFuZR0502QC"><em>“SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents”</em></a> at <a href="https://conf.researchr.org/home/ease-2026">EASE 2026</a>, the International Conference on Evaluation and Assessment in Software Engineering.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/EASE-26/2.jpg" aria-label="View full size: Dr. Mohammad Wardat beside the SelfHeal title slide listing authors Niful Islam, Muhammad Anas Raza, and Mohammad Wardat">
+      <img class="gallery-image" src="/images/gallery/EASE-26/2.jpg" alt="Dr. Mohammad Wardat beside the SelfHeal title slide listing authors Niful Islam, Muhammad Anas Raza, and Mohammad Wardat" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Dr. Mohammad Wardat presenting <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:dhFuZR0502QC"><em>SelfHeal</em></a> at <a href="https://conf.researchr.org/home/ease-2026">EASE 2026</a>, co-authored with Ph.D. students Niful Islam and Muhammad Anas Raza.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">In the Lab</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/lab-photo.jpg" aria-label="View full size: Dr. Mohammad Wardat working with Ph.D. students in the lab">
+      <img class="gallery-image" src="/images/gallery/lab-photo.jpg" alt="Dr. Mohammad Wardat working with Ph.D. students in the lab" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      <div class="gallery-date">
+        December 19, 2025
+      </div>
+      
+      
+      <p>Dr. Mohammad Wardat with Ph.D. students in the lab. Featured in <em>The Oakland Engineer</em>: <a href="https://www.oakland.edu/oaklandengineer/research/2026/charting-trustworthy-intelligence/">“Charting Trustworthy Intelligence”</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/lab-photo-1.jpg" aria-label="View full size: Dr. Mohammad Wardat and two Ph.D. students reviewing code on a monitor">
+      <img class="gallery-image" src="/images/gallery/lab-photo-1.jpg" alt="Dr. Mohammad Wardat and two Ph.D. students reviewing code on a monitor" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Research discussion in the Laboratory for Software Innovation.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">ICDMW 2025</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/MIDSure/Ilya-2025-icdmw.jpg" aria-label="View full size: Ilya Gordyy at a podium presenting the paper Can a Large Language Model Win a Kaggle Competition? at ICDMW 2025">
+      <img class="gallery-image" src="/images/gallery/MIDSure/Ilya-2025-icdmw.jpg" alt="Ilya Gordyy at a podium presenting the paper Can a Large Language Model Win a Kaggle Competition? at ICDMW 2025" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>REU student Ilya Gordyy presenting our paper <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC"><em>“Can a Large Language Model Win a Kaggle Competition?”</em></a> at the 2025 IEEE International Conference on Data Mining Workshops (ICDMW), work from the <a href="https://cse-reu.secs.oakland.edu/index.php?year=2025&amp;sec=students">2025 Oakland University REU program</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">IEEE BigData 2024</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/RagFix.jpg" aria-label="View full size: Title slide of the RAGFix paper presentation at IEEE BigData 2024">
+      <img class="gallery-image" src="/images/gallery/RagFix.jpg" alt="Title slide of the RAGFix paper presentation at IEEE BigData 2024" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Our paper <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC"><em>“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”</em></a> by Elijah Mansur, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the <a href="https://www3.cs.stonybrook.edu/~ieeebigdata2024/">2024 IEEE International Conference on Big Data (BigData)</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/TransBug.jpg" aria-label="View full size: Title slide of the TransBug paper presentation at IEEE BigData 2024">
+      <img class="gallery-image" src="/images/gallery/TransBug.jpg" alt="Title slide of the TransBug paper presentation at IEEE BigData 2024" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Our paper <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC"><em>“TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”</em></a> by Abdul Haq Ayantayo, Johnson Chen, Muhammad Anas Raza, and Dr. Mohammad Wardat at the <a href="https://www3.cs.stonybrook.edu/~ieeebigdata2024/">2024 IEEE International Conference on Big Data (BigData)</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">Mid-SURE 2024</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/anas-abdul.jpg" aria-label="View full size: Two team members beside their poster on transformer-assisted bug detection in deep neural networks">
+      <img class="gallery-image" src="/images/gallery/anas-abdul.jpg" alt="Two team members beside their poster on transformer-assisted bug detection in deep neural networks" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Our team presenting <em>“Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks”</em> at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE), part of the <a href="https://cse-reu.secs.oakland.edu/index.php?year=2024&amp;sec=students">2024 Oakland University REU program</a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/MIDSure/elijah-johnson.jpg" aria-label="View full size: Two team members standing beside their poster on enhancing LLM code repair using RAG and Stack Overflow posts">
+      <img class="gallery-image" src="/images/gallery/MIDSure/elijah-johnson.jpg" alt="Two team members standing beside their poster on enhancing LLM code repair using RAG and Stack Overflow posts" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Our team presenting <em>“Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”</em> at the 14th Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE), part of the <a href="https://cse-reu.secs.oakland.edu/index.php?year=2024&amp;sec=students">2024 Oakland University REU program</a>. The work was published as <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC"><em>“RAGFix: Enhancing LLM Code Repair Using RAG and Stack Overflow Posts”</em></a> at IEEE BigData 2024.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">NAIRR Team</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/NAIRR-Team.jpg" aria-label="View full size: Five members of the NAIRR team standing at the Oakland University Engineering Center sign">
+      <img class="gallery-image" src="/images/gallery/NAIRR-Team.jpg" alt="Five members of the NAIRR team standing at the Oakland University Engineering Center sign" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>The <a href="https://www.oakland.edu/thisisou/secs/2026/NAIRR">NAIRR team</a> at the Oakland University Engineering Center.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">NAIRR Workshop Series 2026</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/NAIRR-2026.png" aria-label="View full size: Meet the Team slide showing Dr. Mohammad Wardat, Muhammad Anas Raza, and Niful Islam of Oakland University">
+      <img class="gallery-image" src="/images/gallery/NAIRR-2026.png" alt="Meet the Team slide showing Dr. Mohammad Wardat, Muhammad Anas Raza, and Niful Islam of Oakland University" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Ph.D. students Muhammad Anas Raza and Niful Islam, with Dr. Mohammad Wardat, presented <a href="https://nairrpilot.org/projects/expansion/fa1-ad"><em>Lecture 5.3</em></a>.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">Engineering Day at OU</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/Engineering-Day-At-OU.jpg" aria-label="View full size: Dr. Mohammad Wardat in a classroom in front of a slide titled What is Data Science">
+      <img class="gallery-image" src="/images/gallery/Engineering-Day-At-OU.jpg" alt="Dr. Mohammad Wardat in a classroom in front of a slide titled What is Data Science" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Dr. Mohammad Wardat leading a data science session at Engineering Day at Oakland University.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+
+
+  
+  
+  
+  
+
+  
+
+  
+    
+    </div>
+  </section>
+    
+  <section class="gallery-group">
+    <h2 class="gallery-group-title">Oakland University</h2>
+    <div class="gallery-grid">
+    
+  
+
+  <figure class="gallery-item">
+
+    <button type="button" class="gallery-image-container" data-full="/images/gallery/Oakland%20University.jpg" aria-label="View full size: Oakland University entrance sign surrounded by autumn trees">
+      <img class="gallery-image" src="/images/gallery/Oakland%20University.jpg" alt="Oakland University entrance sign surrounded by autumn trees" loading="lazy" />
+    </button>
+
+    
+    <figcaption class="gallery-caption">
+      
+      
+      <p>Oakland University, Rochester, Michigan.</p>
+      
+    </figcaption>
+    
+
+  </figure>
+
+
+  
+    </div>
+  </section>
+  
+
+
+
+</div>
+
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Photo viewer">
+  <div class="gallery-lightbox-bar">
+    <div class="gallery-lightbox-counter" aria-live="polite"></div>
+    <button type="button" class="gallery-lightbox-close" aria-label="Close (Esc)">&times;</button>
+  </div>
+  <div class="gallery-lightbox-stage">
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Previous photo (Left arrow)"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <img src="" alt="" />
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Next photo (Right arrow)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+  <div class="gallery-lightbox-caption"></div>
+</dialog>
+
+<script>
+  (function () {
+    var box = document.getElementById('gallery-lightbox');
+    if (!box || typeof box.showModal !== 'function') return;
+
+    var img = box.querySelector('.gallery-lightbox-stage img');
+    var stage = box.querySelector('.gallery-lightbox-stage');
+    var cap = box.querySelector('.gallery-lightbox-caption');
+    var counter = box.querySelector('.gallery-lightbox-counter');
+    var prevBtn = box.querySelector('.gallery-lightbox-prev');
+    var nextBtn = box.querySelector('.gallery-lightbox-next');
+    var opener = null;
+
+    // One slide per photo, in page order.
+    var slides = Array.prototype.map.call(document.querySelectorAll('.gallery-image-container'), function (btn) {
+      var fig = btn.closest('.gallery-item');
+      var text = fig.querySelector('.gallery-caption p');
+      var group = btn.closest('.gallery-group');
+      var title = group ? group.querySelector('.gallery-group-title') : null;
+      return {
+        button: btn,
+        src: btn.getAttribute('data-full'),
+        alt: btn.querySelector('img').alt,
+        caption: text ? text.innerHTML : '',
+        group: title ? title.textContent.trim() : ''
+      };
+    });
+    var current = 0;
+
+    function preload(i) {
+      var s = slides[(i + slides.length) % slides.length];
+      if (s) { var im = new Image(); im.src = s.src; }
+    }
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      var s = slides[current];
+      img.src = s.src;
+      img.alt = s.alt;
+      cap.innerHTML = s.caption;
+      counter.innerHTML = '<strong>' + (current + 1) + ' / ' + slides.length + '</strong>' +
+        (s.group ? s.group.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }) : '');
+      preload(current + 1);
+      preload(current - 1);
+    }
+
+    function next() { show(current + 1); }
+    function prev() { show(current - 1); }
+
+    var single = slides.length < 2;
+    prevBtn.hidden = single;
+    nextBtn.hidden = single;
+
+    slides.forEach(function (s, i) {
+      s.button.addEventListener('click', function () {
+        opener = s.button;
+        show(i);
+        box.showModal();
+        nextBtn.focus();
+      });
+    });
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+    box.querySelector('.gallery-lightbox-close').addEventListener('click', function () { box.close(); });
+
+    // Clicking the dark area around the photo closes the viewer.
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === stage) box.close();
+    });
+
+    // Return focus to the photo that was opened.
+    box.addEventListener('close', function () {
+      if (opener) opener.focus();
+    });
+
+    // Keyboard: arrows to move, Home/End for first/last. Esc closes (built into <dialog>).
+    box.addEventListener('keydown', function (e) {
+      if (single) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'Home') { e.preventDefault(); show(0); }
+      else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    });
+
+    // Touch: swipe left/right.
+    var startX = null, startY = null;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null || single) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+      startX = null;
+    });
+  })();
+</script>
+
+
+</div>
+
+    </main>
+
+
+    <script id="dsq-count-scr" src="https://kordinglab.disqus.com/count.js" async></script>
+    <!-- jQuery already loaded in head -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+    <!-- Legacy Google Analytics removed - using gtag.js below -->
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-34145995-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-34145995-1');
+    </script>
+
+</body>
+</html>

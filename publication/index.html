@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<!--
+
+  _                    _  _                 _         _
+ | |                  | |(_)               | |       | |
+ | | __ ___   _ __  __| | _  _ __    __ _  | |  __ _ | |__
+ | |/ // _ \ | '__|/ _` || || '_ \  / _` | | | / _` || '_ \
+ |   <| (_) || |  | (_| || || | | || (_| | | || (_| || |_) |
+ |_|\_\\___/ |_|   \__,_||_||_| |_| \__, | |_| \__,_||_.__/
+                                     __/ |
+                                    |___/
+
+
+I love those that desire the impossible - Goethe.
+(if you get email from Konrad, you will see this quote)
+
+                boing         boing         boing
+      e-e           . - .         . - .         . - .
+     (\_/)\       '       `.   ,'       `.   ,'       .
+      `-'\ `--.___,         . .           . .          .
+         '\( ,_.-'
+            \\               "             "            a:f
+            ^'
+
+^ This is basically T-Rex jumping
+
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' https:;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' 
+      https://cdn.jsdelivr.net 
+      https://code.jquery.com 
+      https://www.googletagmanager.com 
+      https://www.google-analytics.com 
+      https://platform.twitter.com 
+      https://kordinglab.disqus.com 
+      https://*.disqus.com 
+      https://*.disquscdn.com;
+    style-src 'self' 'unsafe-inline' 
+      https://cdn.jsdelivr.net 
+      https://fonts.googleapis.com 
+      https://cdnjs.cloudflare.com;
+    font-src 'self' data: 
+      https://fonts.gstatic.com 
+      https://cdnjs.cloudflare.com;
+    img-src 'self' data: https: http:;
+    frame-src https://disqus.com https://*.disqus.com https://platform.twitter.com https://www.google.com;
+    connect-src 'self' https:;
+  ">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the saved theme (or the system setting) before the page paints.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <title>Publication</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,600">
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic&display=swap' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js" integrity="sha256-UnTxHm+zKuDPLfufgEMnKGXDl6fEIjtM+n1Q6lL73ok=" crossorigin="anonymous"></script>
+  <link href="https://Laboratory-Software-Innovation.github.io/css/zoom.css" rel="stylesheet">
+  <script src="https://Laboratory-Software-Innovation.github.io/js/zoom.js"></script>
+  <script src="https://Laboratory-Software-Innovation.github.io/js/transition.js"></script>
+
+  <link rel="stylesheet" href="/style.css?v=1797913642">
+  <!-- favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-72x72-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-114x114-precomposed.png">
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://Laboratory-Software-Innovation.github.io/images/logo/apple-touch-icon-144x144-precomposed.png">
+
+  <!-- open graph -->
+
+  
+  
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://Laboratory-Software-Innovation.github.io/publication/">
+  <meta property="og:title" content="Publication">
+  <meta property="og:site_name" content="Laboratory for Software Innovation at the Oakland University">
+  <meta property="og:description" content="
+  
+  
+
+  
+    Publications
+    
+      
+      
+    
+  
+
+  
+    
+    
+      
+        2027
+      
+      
+        
+        
+          Evaluating Large..." />
+  <meta property="og:image" content="https://Laboratory-Software-Innovation.github.io/images/logo/logo_square.png">
+
+</head>
+
+<script>
+/**
+* RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+* LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables
+*/
+/*
+var disqus_config = function () {
+this.page.url = PAGE_URL; // Replace PAGE_URL with your page's canonical URL variable
+this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+};
+*/
+(function() { // DON'T EDIT BELOW THIS LINE
+var d = document, s = d.createElement('script');
+
+s.src = '//kordinglab.disqus.com/embed.js';
+
+s.setAttribute('data-timestamp', +new Date());
+(d.head || d.body).appendChild(s);
+})();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
+
+<body id="page-top">
+
+    <nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid navbar-inner">
+    <div class="navbar-header page-scroll">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand page-scroll" href="/" title="Laboratory for Software Innovation">
+        <img src="/images/logo/logo_icon.png" alt="" class="navbar-logo">
+        <span class="navbar-brand-text"><span>Laboratory for</span><span>Software Innovation</span></span>
+      </a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/">home</a>
+          </li>
+        
+          
+          
+          
+          <li class="active">
+            <a class="name" href="/publication">publications</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/people">people</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/join">join</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/news">news</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/funding">funding</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/gallery">gallery</a>
+          </li>
+        
+          
+          
+          
+          <li>
+            <a class="name" href="/contact">contact</a>
+          </li>
+        
+      </ul>
+    </div>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <i class="fas fa-moon theme-toggle-dark" aria-hidden="true"></i>
+      <i class="fas fa-sun theme-toggle-light" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function label() {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var text = 'Switch to ' + next + ' mode';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
+  }
+
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+
+  // Follow the system setting until the visitor picks a theme.
+  if (media && media.addEventListener) {
+    media.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+    });
+  }
+
+  label();
+})();
+</script>
+
+    <main class="site-main">
+      <div class="container content page ">
+  <!-- <h1 class="page-title">Publication</h1> -->
+  <div class="pub-page">
+
+  <header class="pub-masthead">
+    <h1>Publications</h1>
+    <div class="pub-search">
+      <input type="text" id="pub-filter" placeholder="Filter by title, author, or venue" aria-label="Filter publications" />
+      <span class="pub-count" id="pub-count" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <div class="pub-log" id="pub-log">
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2027</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="evaluating large language models for automated deep learning bug labeling from stack overflow posts n islam, m wardat, s ahmed empirical software engineering (emse), march 2027">
+          <span class="pub-title">Evaluating Large Language Models for Automated Deep Learning Bug Labeling from Stack Overflow Posts</span>
+          <p class="pub-authors">N Islam, <strong>M Wardat</strong>, S Ahmed</p>
+          <p class="pub-venue">Empirical Software Engineering (EMSE), March 2027</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2026</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="automas: end-to-end generation of functional multi-agent systems ma raza, n islam, m wardat ieee international conference on software quality, reliability and security (qrs), 2026">
+          <span class="pub-title">AutoMAS: End-to-End Generation of Functional Multi-Agent Systems</span>
+          <p class="pub-authors">MA Raza, N Islam, <strong>M Wardat</strong></p>
+          <p class="pub-venue">IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="neurogenesis: llm-driven architecture search for multimodal learning ma raza, n islam, m wardat ieee international conference on software quality, reliability and security (qrs), 2026">
+          <span class="pub-title">NeuroGenesis: LLM-Driven Architecture Search for Multimodal Learning</span>
+          <p class="pub-authors">MA Raza, N Islam, <strong>M Wardat</strong></p>
+          <p class="pub-venue">IEEE International Conference on Software Quality, Reliability and Security (QRS), 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="scalable code generation with large language models: an open-source ensemble and reinforcement learning–based selector ma shehab, s omari, m wardat, y jararweh software quality journal, 34(3), 31, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:7PzlFSSx8tAC" target="_blank" rel="noopener">Scalable code generation with large language models: an open-source ensemble and reinforcement learning–based selector</a>
+          <p class="pub-authors">MA Shehab, S Omari, <strong>M Wardat</strong>, Y Jararweh</p>
+          <p class="pub-venue">Software Quality Journal, 34(3), 31, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="bridging the paradigm debate: automating functional and procedural paradigm translation with lightweight open-source llms s omari, p kathet, m wardat, m shehab cluster computing, 29(4), 217, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:QIV2ME_5wuYC" target="_blank" rel="noopener">Bridging the paradigm debate: automating functional and procedural paradigm translation with lightweight open-source LLMs</a>
+          <p class="pub-authors">S Omari, P Kathet, <strong>M Wardat</strong>, M Shehab</p>
+          <p class="pub-venue">Cluster Computing, 29(4), 217, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="from discussion to execution: replicating buggy and correct data science code rs ayon, m wardat, s ahmed arxiv preprint arxiv:2607.16569, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:L8Ckcad2t8MC" target="_blank" rel="noopener">From Discussion to Execution: Replicating Buggy and Correct Data Science Code</a>
+          <p class="pub-authors">RS Ayon, <strong>M Wardat</strong>, S Ahmed</p>
+          <p class="pub-venue">arXiv preprint arXiv:2607.16569, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="codegraphnet: embedding-driven enhanced vulnerability detection with line-level error identification mf sultan, msh shaon, t karim, m wardat, a cuzzocrea, ms akter software quality journal, 34(2), 19, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:9ZlFYXVOiuMC" target="_blank" rel="noopener">CodeGraphNet: embedding-driven enhanced vulnerability detection with line-level error identification</a>
+          <p class="pub-authors">MF Sultan, MSH Shaon, T Karim, <strong>M Wardat</strong>, A Cuzzocrea, MS Akter</p>
+          <p class="pub-venue">Software Quality Journal, 34(2), 19, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="selfheal: empirical fix pattern analysis and bug repair in llm agents n islam, ma raza, m wardat international conference on evaluation and assessment in software engineering, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:dhFuZR0502QC" target="_blank" rel="noopener">SelfHeal: Empirical Fix Pattern Analysis and Bug Repair in LLM Agents</a>
+          <p class="pub-authors">N Islam, MA Raza, <strong>M Wardat</strong></p>
+          <p class="pub-venue">International Conference on Evaluation and Assessment in Software Engineering, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="when agents fail: a comprehensive study of bugs in llm agents with automated labeling n islam, rs ayon, dg thomas, s ahmed, m wardat arxiv preprint arxiv:2601.15232, 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:Wp0gIr-vW9MC" target="_blank" rel="noopener">When Agents Fail: A Comprehensive Study of Bugs in LLM Agents with Automated Labeling</a>
+          <p class="pub-authors">N Islam, RS Ayon, DG Thomas, S Ahmed, <strong>M Wardat</strong></p>
+          <p class="pub-venue">arXiv preprint arXiv:2601.15232, 2026</p>
+        </li>
+        
+        <li class="pub-entry" data-search="agentinspect: diagnosing behavioral failures in artificial intelligence agents r manke, m wardat, f khomh, h rajan 2026">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:IWHjjKOFINEC" target="_blank" rel="noopener">AgentInspect: Diagnosing Behavioral Failures in Artificial Intelligence Agents</a>
+          <p class="pub-authors">R Manke, <strong>M Wardat</strong>, F Khomh, H Rajan</p>
+          <p class="pub-venue">2026</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2025</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="can a large language model win a kaggle competition? i gordyy, e rendon, n islam, m wardat, h fu 2025 ieee international conference on data mining workshops (icdmw), 2699–2708, 2025">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:mVmsd5A6BfQC" target="_blank" rel="noopener">Can a Large Language Model Win a Kaggle Competition?</a>
+          <p class="pub-authors">I Gordyy, E Rendon, N Islam, <strong>M Wardat</strong>, H Fu</p>
+          <p class="pub-venue">2025 IEEE International Conference on Data Mining Workshops (ICDMW), 2699–2708, 2025</p>
+        </li>
+        
+        <li class="pub-entry" data-search="graph neural network for fault localization in sequence-based models ma raza, m wardat empirical software engineering, 30(5), 119, 2025">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:qxL8FJ1GzNcC" target="_blank" rel="noopener">Graph neural network for fault localization in sequence-based models</a>
+          <p class="pub-authors">MA Raza, <strong>M Wardat</strong></p>
+          <p class="pub-venue">Empirical Software Engineering, 30(5), 119, 2025</p>
+        </li>
+        
+        <li class="pub-entry" data-search="leveraging data characteristics for bug localization in deep learning programs r manke, m wardat, f khomh, h rajan acm transactions on software engineering and methodology, 34(6), 1–29, 2025">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:KlAtU1dfN6UC" target="_blank" rel="noopener">Leveraging data characteristics for bug localization in deep learning programs</a>
+          <p class="pub-authors">R Manke, <strong>M Wardat</strong>, F Khomh, H Rajan</p>
+          <p class="pub-venue">ACM Transactions on Software Engineering and Methodology, 34(6), 1–29, 2025</p>
+        </li>
+        
+        <li class="pub-entry" data-search="deeptrans: mixer-based unsupervised time series anomaly detection for servers ma raza, m wardat, a liu 2025 5th intelligent cybersecurity conference (icsc), 91–98, 2025">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:aqlVkmm33-oC" target="_blank" rel="noopener">DeepTrAnS: Mixer-based Unsupervised Time Series Anomaly Detection for Servers</a>
+          <p class="pub-authors">MA Raza, <strong>M Wardat</strong>, A Liu</p>
+          <p class="pub-venue">2025 5th Intelligent Cybersecurity Conference (ICSC), 91–98, 2025</p>
+        </li>
+        
+        <li class="pub-entry" data-search="mock deep testing: toward separate development of data and models for deep learning r manke, m wardat, f khomh, h rajan 2025 ieee/acm 47th international conference on software engineering (icse), 2025">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:M3ejUd6NZC8C" target="_blank" rel="noopener">Mock Deep Testing: Toward Separate Development of Data and Models for Deep Learning</a>
+          <p class="pub-authors">R Manke, <strong>M Wardat</strong>, F Khomh, H Rajan</p>
+          <p class="pub-venue">2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE), 2025</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2024</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="ragfix: enhancing llm code repair using rag and stack overflow posts e mansur, j chen, ma raza, m wardat 2024 ieee international conference on big data (bigdata), 7491–7496, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:YOwf2qJgpHMC" target="_blank" rel="noopener">Ragfix: Enhancing LLM code repair using RAG and Stack Overflow posts</a>
+          <p class="pub-authors">E Mansur, J Chen, MA Raza, <strong>M Wardat</strong></p>
+          <p class="pub-venue">2024 IEEE International Conference on Big Data (BigData), 7491–7496, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="transbug: transformer-assisted bug detection and diagnosis in deep neural networks ah ayantayo, j chen, ma raza, m wardat 2024 ieee international conference on big data (bigdata), 7448–7453, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:ULOm3_A8WrAC" target="_blank" rel="noopener">TransBug: Transformer-Assisted Bug Detection and Diagnosis in Deep Neural Networks</a>
+          <p class="pub-authors">AH Ayantayo, J Chen, MA Raza, <strong>M Wardat</strong></p>
+          <p class="pub-venue">2024 IEEE International Conference on Big Data (BigData), 7448–7453, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="enhanced llm-based framework for predicting null pointer dereference in source code mf sultan, t karim, msh shaon, m wardat, ms akter arxiv preprint arxiv:2412.00216, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:4TOpqqG69KYC" target="_blank" rel="noopener">Enhanced LLM-based framework for predicting null pointer dereference in source code</a>
+          <p class="pub-authors">MF Sultan, T Karim, MSH Shaon, <strong>M Wardat</strong>, MS Akter</p>
+          <p class="pub-venue">arXiv preprint arXiv:2412.00216, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="evaluating large language models for code generation: assessing accuracy, quality, and performance ma shehab, m wardat, s omari, y jararweh 2024 2nd international conference on foundation and large language models, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:_kc_bZDykSQC" target="_blank" rel="noopener">Evaluating large language models for code generation: Assessing accuracy, quality, and performance</a>
+          <p class="pub-authors">MA Shehab, <strong>M Wardat</strong>, S Omari, Y Jararweh</p>
+          <p class="pub-venue">2024 2nd International Conference on Foundation and Large Language Models, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="a combined feature embedding tools for multi-class software defect and identification mf sultan, t karim, msh shaon, m wardat, ms akter arxiv preprint arxiv:2411.17621, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener">A Combined Feature Embedding Tools for Multi-Class Software Defect and Identification</a>
+          <p class="pub-authors">MF Sultan, T Karim, MSH Shaon, <strong>M Wardat</strong>, MS Akter</p>
+          <p class="pub-venue">arXiv preprint arXiv:2411.17621, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="investigating large language models capabilities for automatic code repair in python s omari, k basnet, m wardat cluster computing, 27(8), 10717–10731, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:Se3iqnhoufwC" target="_blank" rel="noopener">Investigating large language models capabilities for automatic code repair in Python</a>
+          <p class="pub-authors">S Omari, K Basnet, <strong>M Wardat</strong></p>
+          <p class="pub-venue">Cluster Computing, 27(8), 10717–10731, 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="muprl: a mutation testing pipeline for deep reinforcement learning based on real faults dg thomas, m biagiola, n humbatova, m wardat, g jahangirova, et al. 2025 ieee/acm 47th international conference on software engineering (icse), 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:hqOjcs7Dif8C" target="_blank" rel="noopener">muPRL: A Mutation Testing Pipeline for Deep Reinforcement Learning based on Real Faults</a>
+          <p class="pub-authors">DG Thomas, M Biagiola, N Humbatova, <strong>M Wardat</strong>, G Jahangirova, et al.</p>
+          <p class="pub-venue">2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE), 2024</p>
+        </li>
+        
+        <li class="pub-entry" data-search="deepcnn: a dual approach to fault localization and repair in convolutional neural networks m wardat, a al-alaj ieee access, 12, 50321–50334, 2024">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:5nxA0vEk-isC" target="_blank" rel="noopener">DeepCNN: A dual approach to fault localization and repair in convolutional neural networks</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, A Al-Alaj</p>
+          <p class="pub-venue">IEEE Access, 12, 50321–50334, 2024</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2023</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="an effective data-driven approach for localizing deep learning faults m wardat, bd cruz, w le, h rajan arxiv preprint arxiv:2307.08947, 2023">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener">An effective data-driven approach for localizing deep learning faults</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, BD Cruz, W Le, H Rajan</p>
+          <p class="pub-venue">arXiv preprint arXiv:2307.08947, 2023</p>
+        </li>
+        
+        <li class="pub-entry" data-search="characterizing bugs in python and r data analytics programs s ahmed, m wardat, h bagheri, bd cruz, h rajan arxiv preprint arxiv:2306.08632, 2023">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener">Characterizing bugs in Python and R data analytics programs</a>
+          <p class="pub-authors">S Ahmed, <strong>M Wardat</strong>, H Bagheri, BD Cruz, H Rajan</p>
+          <p class="pub-venue">arXiv preprint arXiv:2306.08632, 2023</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2021</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="deepdiagnosis: automatically diagnosing faults and recommending actionable fixes in deep learning programs m wardat, bd cruz, w le, h rajan 2022 ieee/acm 44th international conference on software engineering (icse), 2021">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener">DeepDiagnosis: Automatically Diagnosing Faults and Recommending Actionable Fixes in Deep Learning Programs</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, BD Cruz, W Le, H Rajan</p>
+          <p class="pub-venue">2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE), 2021</p>
+        </li>
+        
+        <li class="pub-entry" data-search="the art and practice of data science pipelines: a comprehensive study of data science pipelines in theory, in-the-small, and in-the-large s biswas, m wardat, h rajan 2022 ieee/acm 44th international conference on software engineering (icse), 2021">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener">The Art and Practice of Data Science Pipelines: A Comprehensive Study of Data Science Pipelines In Theory, In-The-Small, and In-The-Large</a>
+          <p class="pub-authors">S Biswas, <strong>M Wardat</strong>, H Rajan</p>
+          <p class="pub-venue">2022 IEEE/ACM 44th International Conference on Software Engineering (ICSE), 2021</p>
+        </li>
+        
+        <li class="pub-entry" data-search="deeplocalize: fault localization for deep neural networks m wardat, w le, h rajan 2021 ieee/acm 43rd international conference on software engineering (icse), 2021">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">DeepLocalize: Fault Localization for Deep Neural Networks</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, W Le, H Rajan</p>
+          <p class="pub-venue">2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE), 2021</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2018</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="cloud data centers revenue maximization using server consolidation: modeling and evaluation m wardat, m al-ayyoub, y jararweh, aa khreishah ieee infocom 2018 – ieee conference on computer communications workshops, 2018">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener">Cloud data centers revenue maximization using server consolidation: Modeling and evaluation</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, M Al-Ayyoub, Y Jararweh, AA Khreishah</p>
+          <p class="pub-venue">IEEE INFOCOM 2018 – IEEE Conference on Computer Communications Workshops, 2018</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2016</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="sentiment analysis for arabizi text rm duwairi, m alfaqeh, m wardat, a alrabadi 2016 7th international conference on information and communication systems, 2016">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Sentiment analysis for Arabizi text</a>
+          <p class="pub-authors">RM Duwairi, M Alfaqeh, <strong>M Wardat</strong>, A Alrabadi</p>
+          <p class="pub-venue">2016 7th International Conference on Information and Communication Systems, 2016</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2015</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="optimizing expansion strategies for ultrascale cloud computing data centers m al-ayyoub, m wardat, y jararweh, aa khreishah simulation modelling practice and theory, 58, 15–29, 2015">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">Optimizing expansion strategies for ultrascale cloud computing data centers</a>
+          <p class="pub-authors">M Al-Ayyoub, <strong>M Wardat</strong>, Y Jararweh, AA Khreishah</p>
+          <p class="pub-venue">Simulation Modelling Practice and Theory, 58, 15–29, 2015</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="pub-year-group">
+      <div class="pub-year-rail">
+        <span class="pub-year-num">2014</span>
+      </div>
+      <ul class="pub-entries">
+        
+        <li class="pub-entry" data-search="topical search engine for internet of things m faqeeh, m al-ayyoub, m wardat, i hmeidi, y jararweh 2014 ieee/acs 11th international conference on computer systems and applications, 2014">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Topical search engine for Internet of Things</a>
+          <p class="pub-authors">M Faqeeh, M Al-Ayyoub, <strong>M Wardat</strong>, I Hmeidi, Y Jararweh</p>
+          <p class="pub-venue">2014 IEEE/ACS 11th International Conference on Computer Systems and Applications, 2014</p>
+        </li>
+        
+        <li class="pub-entry" data-search="to build or not to build? addressing the expansion strategies of cloud providers m wardat, m al-ayyoub, y jararweh, aa khreishah 2014 international conference on future internet of things and cloud, 477–482, 2014">
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=04sYwigAAAAJ&amp;pagesize=80&amp;sortby=pubdate&amp;citation_for_view=04sYwigAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">To build or not to build? Addressing the expansion strategies of cloud providers</a>
+          <p class="pub-authors"><strong>M Wardat</strong>, M Al-Ayyoub, Y Jararweh, AA Khreishah</p>
+          <p class="pub-venue">2014 International Conference on Future Internet of Things and Cloud, 477–482, 2014</p>
+        </li>
+        
+      </ul>
+    </section>
+    
+  </div>
+
+  <p class="pub-empty" id="pub-empty" hidden="">Nothing matches “<span id="pub-empty-term"></span>.”</p>
+
+</div>
+
+<style>
+.pub-page {
+  --pub-bg: #F6F5F1;
+  --pub-ink: #16181D;
+  --pub-muted: #5F5D56;
+  --pub-line: #DEDCD3;
+  --pub-accent: #2E6F52;
+  --pub-accent-wash: #E4EDE8;
+
+  background: var(--pub-bg);
+  color: var(--pub-ink);
+  padding: 3.5rem 2rem 5rem;
+  margin: -1px 0 0;
+}
+
+.pub-page * { box-sizing: border-box; }
+
+.pub-masthead {
+  margin: 0 auto 3.5rem;
+}
+
+.pub-masthead h1 {
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+  color: var(--pub-ink);
+}
+
+.pub-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1.5px solid var(--pub-ink);
+  padding-bottom: 0.55rem;
+}
+
+.pub-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--pub-ink);
+  outline: none;
+  padding: 0.2rem 0;
+}
+
+.pub-search input::placeholder { color: #98958A; }
+
+.pub-count {
+  font-size: 0.8rem;
+  color: var(--pub-muted);
+  white-space: nowrap;
+}
+
+.pub-log {
+  margin: 0 auto;
+}
+
+.pub-year-group {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid var(--pub-line);
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.pub-year-group:first-child {
+  border-top: none;
+  margin-top: 0;
+}
+
+.pub-year-rail {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.pub-year-num {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--pub-accent);
+}
+
+.pub-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pub-entry {
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--pub-line);
+  margin-bottom: 1.5rem;
+}
+
+.pub-entry:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pub-title {
+  display: block;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--pub-ink);
+  text-decoration: none;
+  margin-bottom: 0.4rem;
+}
+
+a.pub-title:hover,
+a.pub-title:focus-visible {
+  color: var(--pub-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--pub-accent-wash);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.pub-title:focus-visible {
+  outline: 2px solid var(--pub-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.pub-authors {
+  font-size: 0.9rem;
+  color: var(--pub-ink);
+  margin: 0 0 0.15rem;
+}
+
+.pub-authors strong { font-weight: 600; }
+
+.pub-venue {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--pub-muted);
+  margin: 0;
+}
+
+.pub-empty {
+  margin: 2rem auto 0;
+  color: var(--pub-muted);
+}
+
+@media (max-width: 640px) {
+  .pub-year-group {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .pub-year-rail {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-page * { transition: none !important; }
+}
+</style>
+
+<script>
+(function () {
+  var input = document.getElementById('pub-filter');
+  var groups = document.querySelectorAll('.pub-year-group');
+  var countEl = document.getElementById('pub-count');
+  var emptyEl = document.getElementById('pub-empty');
+  var emptyTerm = document.getElementById('pub-empty-term');
+  var totalEntries = document.querySelectorAll('.pub-entry').length;
+
+  function updateCount(visible) {
+    countEl.textContent = visible === totalEntries
+      ? ''
+      : visible + ' of ' + totalEntries;
+  }
+
+  updateCount(totalEntries);
+
+  input.addEventListener('input', function () {
+    var term = input.value.trim().toLowerCase();
+    var visible = 0;
+
+    groups.forEach(function (group) {
+      var groupHasMatch = false;
+      group.querySelectorAll('.pub-entry').forEach(function (entry) {
+        var match = entry.getAttribute('data-search').indexOf(term) !== -1;
+        entry.hidden = !match;
+        if (match) { groupHasMatch = true; visible++; }
+      });
+      group.hidden = !groupHasMatch;
+    });
+
+    updateCount(visible);
+    emptyEl.hidden = visible !== 0;
+    if (visible === 0) emptyTerm.textContent = input.value.trim();
+  });
+})();
+</script>
+
+
+</div>
+
+    </main>
+
+
+    <script id="dsq-count-scr" src="https://kordinglab.disqus.com/count.js" async></script>
+    <!-- jQuery already loaded in head -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+    <!-- Legacy Google Analytics removed - using gtag.js below -->
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-34145995-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-34145995-1');
+    </script>
+
+</body>
+</html>
