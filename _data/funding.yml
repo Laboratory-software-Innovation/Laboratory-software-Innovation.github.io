@@ -1,7 +1,7 @@
 # Funded projects shown on the Funding page (funding.md renders this file).
 #
 #   - agency: "National Science Foundation (NSF)"
-#     title: "Project title"
+#     title: "Project title"   # optional
 #     role: "PI"                 # Dr. Wardat's role: PI, Co-PI, or Senior Personnel
 #     pi: "Name"
 #     co_pis: "Name, Name"       # optional
@@ -45,7 +45,6 @@
   end: 2027-03-31
 
 - agency: "OU Faculty Research Fellowship"
-  title: "Can LLMs Fix Their Own Code? The Rise of Self-Healing Agents"
   role: "PI"
   pi: "Mohammad Wardat"
   amount: "$10,000"
@@ -53,7 +52,6 @@
   end: 2026-08-31
 
 - agency: "OU Faculty Research Fellowship"
-  title: "Identifying and Repairing Convolutional Neural Network Faults Using a Transformer Model"
   role: "PI"
   pi: "Mohammad Wardat"
   amount: "$10,000"

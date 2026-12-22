@@ -5,7 +5,9 @@
     <div class="funding-agency">{{ p.agency }}</div>
   </div>
 
+  {% if p.title %}
   <h2>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+  {% endif %}
 
   {% if p.description %}
   <div class="funding-description">{{ p.description | markdownify }}</div>
